@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Consentement cookies + Google Tag Manager (chargé seulement après accord) -->
+<script src="../../tulco-prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Combien vous coûtent vos outils mal reliés ? Calculateur gratuit pour marques Shopify · Tulco Studio</title>
+<meta name="description" content="Produit, ventes, pilotage : en 12 questions, vérifiez si vos outils sont les bons, bien paramétrés et bien reliés à Shopify, et voyez ce que le temps perdu vous coûte chaque année.">
+<link rel="canonical" href="https://www.tulcostudio.fr/ressources/calculateur-outils-shopify/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tulcostudio.fr/ressources/calculateur-outils-shopify/">
+<meta property="og:site_name" content="Tulco Studio">
+<meta property="og:title" content="Combien vous coûtent vos outils mal reliés ?">
+<meta property="og:description" content="Le bon outil, bien réglé, bien relié ? 12 questions pour le savoir, et le chiffre en euros de ce que ça vous coûte.">
+<meta property="og:image" content="https://www.tulcostudio.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.tulcostudio.fr/og.png">
+<link rel="stylesheet" href="../../_ds/tulco-studio-design-system-ac57761c-6fe0-4334-b0b5-43eeedf96779/styles.css">
+<link rel="stylesheet" href="../assets/ressources.css">
+<style>
+  .calc-section { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--border-default); background: var(--bg-subtle); }
+  .calc { max-width: 920px; margin: 0 auto; }
+  .calc h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: var(--tracking-heading); }
+  .intro-text { margin: 12px 0 0; color: var(--text-secondary); line-height: var(--leading-relaxed); max-width: 680px; }
+
+  /* Grille 3 x 3 (accueil et résultat) */
+  .grid33 { display: grid; grid-template-columns: 120px repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border-default); border: 1px solid var(--border-default); margin: 26px 0 28px; }
+  .grid33 > div { background: var(--white); padding: 14px 16px; }
+  .grid33 .h { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--surface-tint); }
+  .grid33 .r { font-weight: 600; font-size: 15px; display: flex; flex-direction: column; gap: 2px; }
+  .grid33 .r small { font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; color: var(--text-tertiary); letter-spacing: 0.04em; }
+  .grid33 .c { font-size: 13.5px; line-height: 1.45; color: var(--text-secondary); }
+  .grid33 .corner { background: var(--surface-tint); }
+  @media (max-width: 640px) {
+    .grid33 { grid-template-columns: 84px repeat(3, minmax(0, 1fr)); }
+    .grid33 > div { padding: 10px 8px; }
+    .grid33 .c { font-size: 12px; }
+    .grid33 .h { font-size: 9.5px; letter-spacing: 0.02em; }
+  }
+  .start-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .start-row .note { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+
+  /* Étapes */
+  .s-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .s-count { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-tertiary); }
+  .s-count b { color: var(--accent); }
+  .s-bar { height: 3px; background: var(--border-default); margin: 16px 0 26px; }
+  .s-bar span { display: block; height: 100%; background: var(--accent); transition: width var(--duration-slow) var(--ease-out); }
+  .s-title { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 600; letter-spacing: var(--tracking-heading); line-height: 1.1; }
+  .s-sub { margin: 8px 0 0; color: var(--text-secondary); }
+  .qgroup { border: 0; margin: 26px 0 0; padding: 22px 0 0; border-top: 1px solid var(--border-default); min-width: 0; }
+  .qgroup legend { padding: 0; display: block; width: 100%; }
+  .qk { display: inline-block; font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--surface-tint); padding: 5px 9px; margin-bottom: 10px; }
+  .qq { display: block; font-size: clamp(18px, 2vw, 21px); font-weight: 600; line-height: 1.3; letter-spacing: var(--tracking-heading); color: var(--text-primary); }
+  .choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  @media (max-width: 760px) { .choices { grid-template-columns: 1fr; } }
+  .choice { position: relative; display: flex; gap: 10px; align-items: flex-start; padding: 14px 14px; background: var(--white); border: 1px solid var(--border-strong); border-radius: var(--radius-md); cursor: pointer; font-size: 15px; line-height: 1.4; color: var(--text-primary); transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out); }
+  .choice:hover { border-color: var(--accent); }
+  .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .choice .dot { flex: none; width: 16px; height: 16px; margin-top: 2px; border: 1.5px solid var(--border-strong); border-radius: 50%; display: grid; place-content: center; }
+  .choice .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: scale(0); transition: transform var(--duration-fast) var(--ease-out); }
+  .choice:has(input:checked) { border-color: var(--accent); background: var(--surface-tint); }
+  .choice:has(input:checked) .dot { border-color: var(--accent); }
+  .choice:has(input:checked) .dot::after { transform: scale(1); }
+  .choice:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .hours { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--border-default); background: var(--bg-subtle); }
+  .hours label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; font-size: 16px; }
+  .hours output { font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hours p { margin: 6px 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--text-secondary); }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; margin: 0; }
+  .s-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 26px; }
+  .s-hint { font-size: 13px; color: var(--text-tertiary); }
+  .tulco-motion .s-anim { animation: s-in 260ms var(--ease-out); }
+  @keyframes s-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Résultat */
+  .money { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(24px, 4vw, 48px); align-items: end; }
+  @media (max-width: 820px) { .money { grid-template-columns: 1fr; } }
+  .money .big { font-family: var(--font-mono); font-weight: 600; font-size: clamp(48px, 7.4vw, 88px); line-height: 1; letter-spacing: -0.04em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .money .big .th { display: inline-block; width: 0.22em; }
+  .money .big small { font-size: 0.32em; letter-spacing: 0; color: var(--text-tertiary); margin-left: 6px; }
+  .money .what { margin: 12px 0 0; font-size: var(--text-md); line-height: 1.5; color: var(--text-primary); font-weight: 600; max-width: 520px; }
+  .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-default); border: 1px solid var(--border-default); }
+  .kpis > div { background: var(--white); padding: 14px 16px; }
+  .kpis b { display: block; font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--text-primary); font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .kpis span { font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; }
+  .rate { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-default); display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 8px 24px; align-items: center; }
+  @media (max-width: 640px) { .rate { grid-template-columns: 1fr; } }
+  .rate label { font-size: 14px; color: var(--text-secondary); line-height: 1.5; }
+  .rate label b { color: var(--text-primary); }
+  .rate .rv { display: flex; align-items: center; gap: 12px; }
+  .rate output { font-family: var(--font-mono); font-weight: 600; color: var(--accent); white-space: nowrap; min-width: 64px; text-align: right; }
+  .res-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; }
+  .start-here { margin-top: 16px; border: 1px solid var(--border-default); border-left: var(--rule-accent) solid var(--accent); background: var(--white); padding: 18px 20px; font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+  .start-here b { color: var(--text-primary); }
+  .sec-title { margin: 40px 0 6px; font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: var(--tracking-heading); }
+  .sec-lead { margin: 0; color: var(--text-secondary); font-size: var(--text-base); line-height: 1.6; max-width: 680px; }
+  .grid33.res { margin: 16px 0 0; grid-template-columns: 120px repeat(3, minmax(0, 1fr)) 110px; }
+    .cost-m { display: none; }
+  @media (max-width: 760px) {
+    .grid33.res { grid-template-columns: 84px repeat(3, minmax(0, 1fr)); }
+    .grid33.res .cost, .grid33.res .h.costh { display: none; }
+    .grid33.res .cell-st { flex-direction: column; align-items: flex-start; gap: 5px; font-size: 11.5px; }
+    .cost-m { display: block; margin-top: 6px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--text-primary); }
+  }
+  .cell-st { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; }
+  .cell-st i { flex: none; width: 10px; height: 10px; border-radius: 50%; }
+  .st-ok i { background: var(--success); } .st-ok { color: var(--success); }
+  .st-mid i { background: var(--warning); } .st-mid { color: var(--warning); }
+  .st-ko i { background: var(--danger); } .st-ko { color: var(--danger); }
+  .grid33 .cost { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--text-primary); text-align: right; display: flex; flex-direction: column; justify-content: center; }
+  .grid33 .cost small { font-size: 10.5px; color: var(--text-tertiary); font-weight: 500; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 12.5px; color: var(--text-tertiary); }
+  .legend .cell-st { font-weight: 500; font-size: 12.5px; }
+
+  .recos { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .reco { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; background: var(--white); border: 1px solid var(--border-default); padding: 18px 20px; }
+  @media (max-width: 640px) { .reco { grid-template-columns: 1fr; gap: 8px; } }
+  .reco .tag { display: flex; flex-direction: column; gap: 6px; }
+  .reco .tag b { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-primary); }
+  .reco h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.35; letter-spacing: var(--tracking-heading); }
+  .reco p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); }
+  .reco .ex { margin-top: 8px; font-size: 13px; color: var(--text-tertiary); }
+  .reco .ex b { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-right: 6px; }
+  .allgood { margin-top: 16px; background: var(--white); border: 1px solid var(--border-default); border-left: var(--rule-accent) solid var(--success); padding: 18px 20px; color: var(--text-secondary); line-height: 1.6; }
+  details.more-recos { margin-top: 4px; }
+  details.more-recos summary { cursor: pointer; padding: 14px 0 2px; font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  details.more-recos .recos { margin-top: 12px; }
+  @media print { details.more-recos > .recos { display: flex !important; } }
+  details.hyp { margin-top: 16px; background: var(--white); border: 1px solid var(--border-default); padding: 14px 18px; }
+  details.hyp summary { cursor: pointer; font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  details.hyp ul { margin: 12px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.6; color: var(--text-secondary); }
+  details.hyp li { margin-bottom: 6px; }
+  .next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  @media (max-width: 900px) { .next-grid { grid-template-columns: 1fr; } }
+  @media print {
+    .calc-section { background: none; padding: 0; }
+    .res-actions, .rate input { display: none !important; }
+    .reco, .grid33 { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../" aria-label="Tulco Studio, accueil">
+      <svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#14171C">Tulco</tspan><tspan font-weight="400" fill="#14171C" dx="6" letter-spacing="-1">Studio</tspan></text></svg>
+    </a>
+    <nav class="site-nav" aria-label="Navigation">
+      <a class="nav-link hide-sm" href="../../">Le studio</a>
+      <a class="nav-link" href="../">Ressources</a>
+      <a class="btn btn-sm" href="../../#book">Réserver 30 min</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></svg></div>
+    <div class="wrap hero-inner">
+      <a class="link-mono crumb" href="../">← Toutes les ressources</a>
+      <p class="eyebrow">Calculateur gratuit · 3 minutes</p>
+      <h1>Combien vous coûtent vos outils mal reliés ?</h1>
+      <p class="lead">Produit, ventes, pilotage : vérifiez si vos outils sont les bons, s'ils sont bien réglés et s'ils se parlent. Vous voyez où part votre temps, ce qu'il vous coûte chaque année, et par quoi commencer.</p>
+      <div class="hero-meta">
+        <span class="chip">12 questions</span>
+        <span class="chip">Résultat en euros</span>
+        <span class="chip">Sans inscription</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-section" id="calculateur" aria-live="polite">
+    <div class="wrap">
+      <div class="calc">
+        <div class="panel panel-pad" id="calc-panel">
+          <div id="calc-intro">
+            <h2>Trois flux, trois contrôles.</h2>
+            <p class="intro-text">Le temps perdu vient rarement d'un seul outil. Il vient d'un outil qui ne convient plus, d'un réglage jamais fait, ou de deux outils qui ne se parlent pas et qu'on relie à la main. Le calculateur passe chaque flux de votre marque au crible de ces trois questions.</p>
+            <div class="grid33" aria-hidden="false">
+              <div class="corner"></div>
+              <div class="h">Le bon outil ?</div>
+              <div class="h">Bien réglé ?</div>
+              <div class="h">Bien relié ?</div>
+              <div class="r">Produit<small>01</small></div>
+              <div class="c">Où vit la donnée produit</div>
+              <div class="c">Caractéristiques en champs dédiés</div>
+              <div class="c">Création des fiches sans ressaisie</div>
+              <div class="r">Ventes<small>02</small></div>
+              <div class="c">Où vivent commandes et stock</div>
+              <div class="c">Règles et relances en place</div>
+              <div class="c">Commandes vers ERP, compta, expédition</div>
+              <div class="r">Pilotage<small>03</small></div>
+              <div class="c">Où se suivent ventes et marges</div>
+              <div class="c">Coûts de revient à jour</div>
+              <div class="c">Chiffres sans compilation</div>
+            </div>
+            <div class="start-row">
+              <button class="btn btn-lg" type="button" id="calc-start">Calculer ce que ça me coûte</button>
+              <span class="note">Un écran par flux · Vos chiffres restent chez vous</span>
+            </div>
+            <noscript><p class="intro-text">Le calculateur a besoin de JavaScript pour fonctionner.</p></noscript>
+          </div>
+          <form id="calc-step" hidden novalidate></form>
+        </div>
+
+        <div id="result" hidden></div>
+
+        <section class="leadbox panel panel-pad" id="lead" hidden aria-labelledby="lead-title" style="margin-top:16px">
+          <div class="lead-grid">
+            <div>
+              <p class="eyebrow">Optionnel</p>
+              <h3 id="lead-title">Recevoir mon plan d'action</h3>
+              <p class="lead-text">Je relis vos réponses et je vous écris personnellement : par quoi je commencerais chez vous, avec quels outils, et ce que ça vous ferait gagner.</p>
+              <ul class="lead-promise">
+                <li>Le flux à traiter en premier, et pourquoi</li>
+                <li>Les outils et réglages à envisager, adaptés à votre marque</li>
+                <li>Réponse sous 48 h ouvrées, sans relance automatique</li>
+              </ul>
+            </div>
+            <form id="lead-form" novalidate>
+              <div class="form-row">
+                <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" name="prenom" autocomplete="given-name" required maxlength="80"></div>
+                <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name" required maxlength="80"></div>
+              </div>
+              <div class="field"><label for="f-email">Email professionnel</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+              <div class="form-row">
+                <div class="field"><label for="f-entreprise">Marque</label><input id="f-entreprise" name="entreprise" autocomplete="organization" required maxlength="120"></div>
+                <div class="field"><label for="f-site">Site <span class="opt">(facultatif)</span></label><input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="votremarque.fr"></div>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="f-website">Ne pas remplir</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+              <label class="consent"><input type="checkbox" name="consent" required><span>J'accepte que Tulco Studio utilise ces informations et mes réponses pour m'envoyer ce plan d'action et me recontacter à ce sujet. Détails dans la <a href="../../confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+              <button class="btn btn-lg" type="submit">Recevoir mon plan d'action</button>
+              <p class="form-msg" role="alert"></p>
+            </form>
+          </div>
+        </section>
+
+        <div id="after" hidden>
+          <h2 class="sec-title">Pour aller plus loin</h2>
+          <p class="sec-lead">Trois ressources pour creuser un point précis.</p>
+          <div class="next-grid">
+            <a class="res-card" href="../diagnostic-shopify-erp-pim/">
+              <div class="res-type"><span>Diagnostic</span><span>2 min</span></div>
+              <h3>Shopify seul, ERP, PIM ou les trois ?</h3>
+              <p>Quelle architecture d'outils correspond à votre marque.</p>
+              <span class="res-go">Faire le diagnostic</span>
+            </a>
+            <a class="res-card" href="../checklist-catalogue-shopify/">
+              <div class="res-type"><span>Checklist</span><span>15 min</span></div>
+              <h3>L'audit de votre catalogue Shopify</h3>
+              <p>29 points pour un flux produit qui tient.</p>
+              <span class="res-go">Ouvrir la checklist</span>
+            </a>
+            <a class="res-card" href="../guide-catalogue-shopify/">
+              <div class="res-type"><span>Guide</span><span>12 min</span></div>
+              <h3>Structurer son catalogue : les 8 piliers</h3>
+              <p>Le cadre complet, avec les sources.</p>
+              <span class="res-go">Lire le guide</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Ce chiffre vous parle ? Vérifions-le sur vos vrais flux.</h2>
+      <p>En 30 minutes, on regarde vos outils ensemble et je vous dis par quoi je commencerais. Offert, sans engagement.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg btn-on-blue" href="../../#book">Réserver 30 minutes</a>
+        <span class="cta-sign">Antoine Luizet · ex-chef de produit retail (Volcom, Spyder)</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="../../" aria-label="Tulco Studio, accueil"><svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#FFFFFF"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#FFFFFF"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#FFFFFF">Tulco</tspan><tspan font-weight="400" fill="#FFFFFF" fill-opacity="0.6" dx="6" letter-spacing="-1">Studio</tspan></text></svg></a>
+        <p>J'outille les marques sur Shopify pour gagner du temps et grandir : produit, ventes, pilotage.</p>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <span class="col-title">Ressources</span>
+          <a href="./">Calculateur temps perdu</a>
+          <a href="../diagnostic-shopify-erp-pim/">Diagnostic ERP / PIM</a>
+          <a href="../checklist-catalogue-shopify/">Checklist catalogue</a>
+          <a href="../guide-catalogue-shopify/">Guide des 8 piliers</a>
+        </div>
+        <div class="col">
+          <span class="col-title">Le studio</span>
+          <a href="../../">Accueil</a>
+          <a href="https://www.linkedin.com/in/antoine-luizet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="../../#book">Réserver 30 min</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tulco Studio · Biarritz</span>
+      <a href="#gestion-cookies">Gestion des cookies</a>
+      <a href="../../confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/ressources.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.Tulco;
+  var esc = T.escapeHtml;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tulco-motion');
+
+  /* ---------- Modèle ----------
+     Chaque réponse vaut ok (a), à revoir (b) ou prioritaire (c).
+     Part récupérable du temps déclaré sur un flux = somme des poids, plafonnée à 70 %. */
+  var WEIGHTS = { outil: { a: 0, b: 0.10, c: 0.20 }, reglage: { a: 0, b: 0.05, c: 0.10 }, lien: { a: 0, b: 0.20, c: 0.40 } };
+  var CAP = 0.70, WEEKS = 47, HOURS_PER_DAY = 7, DEFAULT_RATE = 30;
+  var CHECKS = [
+    { key: 'outil', label: 'Le bon outil ?' },
+    { key: 'reglage', label: 'Bien réglé ?' },
+    { key: 'lien', label: 'Bien relié ?' }
+  ];
+
+  var FLUX = [
+    {
+      key: 'produit', num: '01', name: 'Produit', sub: 'Du fichier de collection aux fiches Shopify et au catalogue revendeurs.',
+      hours: 4, hoursQ: 'Temps passé chaque semaine sur les fiches produit', hoursHint: 'Création, mise à jour, corrections, exports pour les revendeurs. Toute l’équipe confondue.',
+      q: {
+        outil: { q: 'Où vivent vos informations produit (références, prix, compositions, visuels) ?', o: ['Dans un outil dédié (PIM, ERP) ou proprement dans Shopify', 'Dans Shopify, complété par des fichiers Excel', 'Surtout dans des fichiers Excel et des dossiers partagés'] },
+        reglage: { q: 'Vos caractéristiques (couleur, taille, matière…) sont-elles dans des champs dédiés de Shopify ?', o: ['Oui : champs dédiés, et des filtres qui fonctionnent', 'En partie : certaines sont dans le titre ou les tags', 'Non : tout est dans le titre et la description'] },
+        lien: { q: 'Quand une nouvelle collection arrive, comment naissent les fiches ?', o: ['Elles se créent depuis la source, sans ressaisie', 'Par import de fichier (CSV, Matrixify…)', 'À la main, fiche par fiche'] }
+      },
+      reco: {
+        outil: {
+          b: { t: 'Faites de Shopify (ou de votre ERP) la seule source produit', p: 'Le tableur ne doit plus servir qu’à l’import ponctuel. Deux sources, ce sont deux versions de la vérité, et des heures à les réconcilier.', ex: 'Shopify bien structuré, Matrixify pour les mises à jour en masse' },
+          c: { t: 'Rassemblez la donnée produit en un seul endroit', p: 'Avec un seul canal et quelques centaines de références, Shopify bien structuré suffit. Avec plusieurs canaux, langues ou revendeurs à alimenter, un PIM devient rentable.', ex: 'Shopify (metafields), Plytix, Akeneo' }
+        },
+        reglage: {
+          b: { t: 'Sortez les caractéristiques du titre et des tags', p: 'Une couleur écrite dans le titre ne sert ni aux filtres, ni aux flux Google et Meta. Elle doit vivre dans un champ typé, avec des valeurs contrôlées.', ex: 'Metafields et catégorie standard Shopify, app Search & Discovery' },
+          c: { t: 'Créez un vrai modèle produit dans Shopify', p: 'Définissez d’abord vos champs (dictionnaire d’attributs), renseignez la catégorie standard, puis branchez les filtres dessus. C’est la base de tout le reste.', ex: 'Metafields, metaobjects, catégorie standard Shopify' }
+        },
+        lien: {
+          b: { t: 'Remplacez l’import manuel par un flux', p: 'Un import de fichier, c’est une ressaisie déguisée : quelqu’un prépare, vérifie, corrige. Les fiches peuvent se créer en brouillon depuis la source, puis être enrichies.', ex: 'Connecteur de votre ERP ou PIM, flux sur mesure (n8n, API Shopify)' },
+          c: { t: 'Arrêtez de créer les fiches à la main', p: 'La donnée existe déjà dans votre fichier de collection : elle doit arriver seule dans Shopify. Vos équipes ne font plus que relire et enrichir.', ex: 'Import automatisé depuis le fichier de collection, PIM ou ERP' }
+        }
+      }
+    },
+    {
+      key: 'ventes', num: '02', name: 'Ventes', sub: 'Des commandes Shopify et revendeurs aux relances clients.',
+      hours: 6, hoursQ: 'Temps passé chaque semaine sur les commandes et le stock', hoursHint: 'Saisie des commandes, mises à jour de stock, expéditions, facturation, relances. Toute l’équipe confondue.',
+      q: {
+        outil: { q: 'Où gérez-vous commandes, stock et clients revendeurs ?', o: ['Dans un ERP ou un outil de gestion relié à Shopify', 'Dans Shopify, plus des tableurs pour le B2B ou le stock', 'Dans des tableurs et des mails'] },
+        reglage: { q: 'Vos règles sont-elles réglées dans vos outils (statuts, expéditions, relances, alertes de stock) ?', o: ['Oui, l’essentiel se déclenche tout seul', 'Une partie, le reste à la main', 'Non, on gère au cas par cas'] },
+        lien: { q: 'Une commande arrive, sur Shopify ou d’un revendeur : que se passe-t-il ?', o: ['Elle descend seule dans l’ERP, la compta et l’expédition', 'On exporte et on importe régulièrement', 'Quelqu’un la ressaisit'] }
+      },
+      reco: {
+        outil: {
+          b: { t: 'Ramenez B2B et stock dans le même outil que Shopify', p: 'Tant que les commandes revendeurs et le stock vivent dans des tableurs, le stock affiché en ligne est faux une partie du temps, et quelqu’un recolle les morceaux.', ex: 'Votre ERP, ou une app d’inventaire multi-entrepôt reliée à Shopify' },
+          c: { t: 'Équipez-vous d’un outil de gestion relié à Shopify', p: 'Au-delà de quelques dizaines de commandes par semaine, les tableurs et les mails coûtent plus cher qu’un ERP. Le bon choix dépend de votre volume et de votre part de B2B.', ex: 'Odoo, Sellsy, Cegid' }
+        },
+        reglage: {
+          b: { t: 'Réglez une fois les règles qui reviennent', p: 'Statuts, profils d’expédition, relances de paiement, alertes de stock : vos outils savent souvent déjà le faire. Il manque le réglage, pas l’outil.', ex: 'Shopify Flow, règles de votre ERP, relances de votre outil de facturation' },
+          c: { t: 'Transformez le cas par cas en règles', p: 'Listez ce qui revient chaque semaine (une relance, une alerte, un changement de statut) : chacun de ces gestes peut devenir une règle qui se déclenche seule.', ex: 'Shopify Flow, ERP, outil de facturation (Pennylane, Sellsy)' }
+        },
+        lien: {
+          b: { t: 'Remplacez les exports par une synchronisation', p: 'Chaque export et import, c’est un décalage (le stock en ligne n’est pas le vrai) et un risque d’oubli. La commande doit descendre seule, dans le bon ordre.', ex: 'Connecteur natif Shopify de votre ERP, sinon flux sur mesure (n8n, API)' },
+          c: { t: 'Supprimez la ressaisie des commandes', p: 'C’est le gain le plus rapide : une commande, Shopify ou revendeur, arrive dans l’ERP, la comptabilité et l’expédition sans que personne ne la recopie.', ex: 'Connecteur ERP, Pennylane pour la compta, Sendcloud ou Boxtal pour l’expédition' }
+        }
+      }
+    },
+    {
+      key: 'pilotage', num: '03', name: 'Pilotage', sub: 'Ventes, stocks, marges : à jour, sans compiler.',
+      hours: 3, hoursQ: 'Temps passé chaque semaine à produire vos chiffres', hoursHint: 'Exports, tableaux Excel, réconciliations, préparation des points du lundi. Toute l’équipe confondue.',
+      q: {
+        outil: { q: 'Où suivez-vous ventes, stocks et marges ?', o: ['Dans un tableau de bord relié à vos outils', 'Dans les rapports Shopify et quelques tableurs', 'Dans des fichiers Excel compilés à la main'] },
+        reglage: { q: 'Vos coûts de revient sont-ils renseignés et à jour dans vos outils ?', o: ['Oui, produit par produit', 'Pour une partie du catalogue', 'Non, la marge se calcule à part'] },
+        lien: { q: 'Pour avoir les chiffres de la semaine, il faut…', o: ['Ouvrir le tableau de bord', 'Exporter puis assembler quelques fichiers', 'Compiler plusieurs sources et réconcilier les écarts'] }
+      },
+      reco: {
+        outil: {
+          b: { t: 'Regroupez vos chiffres dans un tableau de bord', p: 'Les rapports Shopify ne voient pas le B2B, les coûts réels ni la compta. Un tableau de bord relié à vos sources donne une seule version des chiffres, par canal.', ex: 'Looker Studio, Metabase, tableau de bord sur mesure' },
+          c: { t: 'Sortez le pilotage d’Excel', p: 'Un fichier compilé à la main est faux dès qu’il est fini, et il coûte des heures chaque semaine. Commencez par trois indicateurs fiables plutôt que vingt approximatifs.', ex: 'Looker Studio (gratuit), Metabase, tableau de bord sur mesure' }
+        },
+        reglage: {
+          b: { t: 'Complétez les coûts de revient manquants', p: 'Une marge calculée sur une partie du catalogue fausse toutes les décisions de prix et de réassort. Le champ existe déjà dans Shopify et dans votre ERP.', ex: 'Champ « coût par article » de Shopify, fiche article de l’ERP' },
+          c: { t: 'Renseignez le coût de revient de chaque produit', p: 'Sans coût par variante dans l’outil, la marge se reconstruit à la main à chaque fois. Renseignez-le une fois, puis à chaque réassort.', ex: 'Champ « coût par article » de Shopify, ERP' }
+        },
+        lien: {
+          b: { t: 'Branchez le tableau de bord directement sur vos outils', p: 'Si les chiffres passent par des exports, ils ont toujours un temps de retard. Branché sur Shopify, l’ERP et la compta, le tableau de bord se met à jour seul.', ex: 'Connecteurs Looker Studio, API Shopify, flux sur mesure' },
+          c: { t: 'Arrêtez de compiler, réconciliez une fois pour toutes', p: 'Les écarts entre sources viennent presque toujours d’un flux mal relié en amont. Corrigez le flux, puis laissez le tableau de bord lire des données propres.', ex: 'Flux ventes relié à l’ERP, tableau de bord branché sur les sources' }
+        }
+      }
+    }
+  ];
+
+  var LEVEL = { a: { cls: 'st-ok', label: 'Bien' }, b: { cls: 'st-mid', label: 'À revoir' }, c: { cls: 'st-ko', label: 'Prioritaire' } };
+
+  /* ---------- État ---------- */
+  var answers = FLUX.map(function () { return { outil: null, reglage: null, lien: null }; });
+  var hours = FLUX.map(function (f) { return f.hours; });
+  var rate = DEFAULT_RATE;
+  var step = 0;
+
+  var panel = document.getElementById('calc-panel');
+  var intro = document.getElementById('calc-intro');
+  var form = document.getElementById('calc-step');
+  var result = document.getElementById('result');
+  var lead = document.getElementById('lead');
+  var after = document.getElementById('after');
+
+  function fmtEur(n) { return Math.round(n).toLocaleString('fr-FR').replace(/ |\s/g, ' ') + ' €'; }
+  function bigEur(n) { return esc(fmtEur(n)).replace(/\u00a0(?=\d)/g, '<span class="th"></span>').replace(/\u00a0€/, '<span class="th"></span>€'); }
+  function fmtNum(n, d) { return n.toLocaleString('fr-FR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+
+  function compute() {
+    var per = FLUX.map(function (f, i) {
+      var a = answers[i], share = 0;
+      CHECKS.forEach(function (c) { share += (WEIGHTS[c.key][a[c.key]] || 0); });
+      share = Math.min(CAP, share);
+      var h = hours[i] * share;
+      return { share: share, hours: h, eur: h * WEEKS * rate };
+    });
+    var h = per.reduce(function (s, p) { return s + p.hours; }, 0);
+    return { per: per, hours: h, eur: h * WEEKS * rate, days: h * WEEKS / 12 / HOURS_PER_DAY };
+  }
+
+  function scrollToEl(el) {
+    var top = el.getBoundingClientRect().top;
+    if (top < 60 || top > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + top - 84, behavior: document.documentElement.classList.contains('tulco-motion') ? 'smooth' : 'auto' });
+  }
+
+  function renderStep() {
+    var f = FLUX[step], a = answers[step];
+    var html = '<div class="s-anim">' +
+      '<div class="s-top"><span class="s-count">Flux <b>' + f.num + '</b> / 03</span><span class="q-axis chip">' + esc(f.name) + '</span></div>' +
+      '<div class="s-bar" aria-hidden="true"><span style="width:' + Math.round(step / FLUX.length * 100) + '%"></span></div>' +
+      '<h2 class="s-title" id="s-title" tabindex="-1">' + esc(f.name) + '</h2><p class="s-sub">' + esc(f.sub) + '</p>';
+    CHECKS.forEach(function (c) {
+      var q = f.q[c.key];
+      html += '<fieldset class="qgroup"><legend><span class="qk">' + esc(c.label) + '</span><span class="qq">' + esc(q.q) + '</span></legend><div class="choices">';
+      ['a', 'b', 'c'].forEach(function (v, k) {
+        html += '<label class="choice"><input type="radio" name="' + c.key + '" value="' + v + '"' + (a[c.key] === v ? ' checked' : '') + ' required><span class="dot" aria-hidden="true"></span><span>' + esc(q.o[k]) + '</span></label>';
+      });
+      html += '</div></fieldset>';
+    });
+    html += '<div class="hours"><label for="h-range"><span>' + esc(f.hoursQ) + '</span><output id="h-out" for="h-range">' + hours[step] + ' h</output></label>' +
+      '<p>' + esc(f.hoursHint) + ' Une estimation suffit.</p>' +
+      '<input type="range" id="h-range" min="0" max="40" step="1" value="' + hours[step] + '" aria-describedby="h-out"></div>' +
+      '<div class="s-nav">' + (step > 0 ? '<button type="button" class="link-mono" data-back>← Flux précédent</button>' : '<button type="button" class="link-mono" data-home>← Retour</button>') +
+      '<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end"><span class="s-hint" id="s-hint"></span>' +
+      '<button type="submit" class="btn btn-lg" id="s-next">' + (step < FLUX.length - 1 ? 'Flux suivant' : 'Voir mon résultat') + '</button></div></div></div>';
+    form.innerHTML = html;
+    updateNext();
+  }
+
+  function updateNext() {
+    var a = answers[step];
+    var missing = CHECKS.filter(function (c) { return !a[c.key]; }).length;
+    var hint = document.getElementById('s-hint');
+    if (hint) hint.textContent = missing ? (missing === 1 ? 'Encore 1 réponse' : 'Encore ' + missing + ' réponses') : '';
+  }
+
+  form.addEventListener('change', function (e) {
+    if (e.target.type === 'radio') { answers[step][e.target.name] = e.target.value; updateNext(); }
+  });
+  form.addEventListener('input', function (e) {
+    if (e.target.id === 'h-range') { hours[step] = parseInt(e.target.value, 10) || 0; document.getElementById('h-out').textContent = hours[step] + ' h'; }
+  });
+  form.addEventListener('click', function (e) {
+    if (e.target.closest('[data-back]')) { step -= 1; renderStep(); scrollToEl(panel); }
+    if (e.target.closest('[data-home]')) { form.hidden = true; intro.hidden = false; }
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = answers[step];
+    var first = CHECKS.filter(function (c) { return !a[c.key]; })[0];
+    if (first) { var el = form.querySelector('input[name="' + first.key + '"]'); if (el) el.focus(); updateNext(); return; }
+    if (step < FLUX.length - 1) {
+      step += 1; renderStep(); scrollToEl(panel);
+      var t = document.getElementById('s-title'); if (t) t.focus({ preventScroll: true });
+    } else finish(true);
+  });
+  document.getElementById('calc-start').addEventListener('click', function () {
+    T.track('tulco_resource_start', { resource: 'calculateur-outils-shopify' });
+    start(0);
+  });
+
+  function start(s) {
+    step = s || 0;
+    intro.hidden = true; form.hidden = false; panel.hidden = false;
+    result.hidden = true; after.hidden = true; lead.hidden = true;
+    renderStep(); scrollToEl(panel);
+  }
+
+  function code() {
+    return answers.map(function (a) { return a.outil + a.reglage + a.lien; }).join('') + '-' + hours.join('.') + '-' + rate;
+  }
+
+  function cellHtml(v) { var l = LEVEL[v]; return '<div><span class="cell-st ' + l.cls + '"><i></i>' + l.label + '</span></div>'; }
+
+  function renderResult(fresh) {
+    var r = compute();
+    var ranked = FLUX.map(function (f, i) { return { i: i, eur: r.per[i].eur }; }).sort(function (x, y) { return y.eur - x.eur; });
+    var top = ranked[0];
+
+    var grid = '<div class="grid33 res"><div class="corner"></div>' + CHECKS.map(function (c) { return '<div class="h">' + esc(c.label) + '</div>'; }).join('') + '<div class="h costh" style="text-align:right">Coût / an</div>';
+    FLUX.forEach(function (f, i) {
+      grid += '<div class="r">' + esc(f.name) + '<small>' + f.num + '</small><span class="cost-m">' + fmtEur(r.per[i].eur) + '/an</span></div>' +
+        CHECKS.map(function (c) { return cellHtml(answers[i][c.key]); }).join('') +
+        '<div class="cost">' + fmtEur(r.per[i].eur) + '<small>' + fmtNum(r.per[i].hours, 1) + ' h / sem.</small></div>';
+    });
+    grid += '</div><div class="legend"><span class="cell-st st-ok"><i></i>Bien</span><span class="cell-st st-mid"><i></i>À revoir</span><span class="cell-st st-ko"><i></i>Prioritaire</span></div>';
+
+    // Recommandations : prioritaires d'abord, dans l'ordre des flux qui coûtent le plus.
+    var recos = [];
+    ranked.forEach(function (rk) {
+      var f = FLUX[rk.i];
+      CHECKS.forEach(function (c) {
+        var v = answers[rk.i][c.key];
+        if (v === 'b' || v === 'c') recos.push({ f: f, c: c, v: v, rec: f.reco[c.key][v], w: (v === 'c' ? 2 : 1), eur: rk.eur });
+      });
+    });
+    recos.sort(function (x, y) { return (y.w - x.w) || (y.eur - x.eur); });
+    var recoItem = function (x) {
+      var l = LEVEL[x.v];
+      return '<div class="reco"><div class="tag"><b>' + esc(x.f.name) + ' · ' + esc(x.c.label.replace(' ?', '').replace(' ?', '')) + '</b><span class="cell-st ' + l.cls + '"><i></i>' + l.label + '</span></div>' +
+        '<div><h3>' + esc(x.rec.t) + '</h3><p>' + esc(x.rec.p) + '</p><p class="ex"><b>Exemples</b>' + esc(x.rec.ex) + '</p></div></div>';
+    };
+    var recoHtml = recos.slice(0, 3).map(recoItem).join('') +
+      (recos.length > 3 ? '<details class="more-recos"><summary>Voir les ' + (recos.length - 3) + ' autres points à revoir</summary><div class="recos">' + recos.slice(3).map(recoItem).join('') + '</div></details>' : '');
+
+    var startHere = r.eur > 0
+      ? '<div class="start-here"><b>Par où commencer : le flux ' + esc(FLUX[top.i].name) + '.</b> C’est lui qui vous coûte le plus (' + fmtEur(top.eur) + ' par an). Traitez un flux à la fois, en commençant par celui-là : le gain arrive vite et finance la suite.</div>'
+      : '';
+
+    result.innerHTML =
+      '<div class="panel panel-pad">' +
+        '<p class="eyebrow">Votre résultat</p>' +
+        '<div class="money"><div>' +
+          '<div class="big" id="r-eur">' + bigEur(r.eur) + '<small>/ an</small></div>' +
+          '<p class="what">' + (r.eur > 0 ? 'C’est ce que vous coûte, chaque année, le temps perdu entre des outils mal choisis, mal réglés ou mal reliés.' : 'Vos réponses ne montrent pas de temps perdu notable : vos outils tiennent.') + '</p>' +
+        '</div><div class="kpis">' +
+          '<div><b id="r-h">' + fmtNum(r.hours, 1) + ' h</b><span>récupérables chaque semaine</span></div>' +
+          '<div><b id="r-d">' + fmtNum(r.days, 1) + ' j</b><span>par mois, à temps plein</span></div>' +
+        '</div></div>' +
+        '<div class="rate"><label for="rate">Coût horaire chargé de ceux qui font ces tâches : <b>' + DEFAULT_RATE + ' €</b> par défaut, l’ordre de grandeur du coût employeur d’un salarié autour de 3 000 € brut par mois. Ajustez-le.</label>' +
+          '<div class="rv"><input type="range" id="rate" min="20" max="120" step="5" value="' + rate + '"><output id="rate-out" for="rate">' + rate + ' €/h</output></div></div>' +
+        '<div class="res-actions no-print">' +
+          '<button type="button" class="link-mono" data-edit>Modifier mes réponses</button>' +
+          '<button type="button" class="link-mono" data-restart>Recommencer</button>' +
+          '<button type="button" class="link-mono" data-copy>Copier le lien du résultat</button>' +
+          '<button type="button" class="link-mono" data-print>Imprimer / PDF</button>' +
+        '</div>' +
+      '</div>' +
+      startHere +
+      '<h2 class="sec-title">Vos 9 contrôles</h2>' +
+      '<p class="sec-lead">Pour chaque flux : le bon outil, bien réglé, bien relié. Et ce que chaque flux vous coûte aujourd’hui.</p>' +
+      grid +
+      (recos.length
+        ? '<h2 class="sec-title">Quoi faire, dans l’ordre</h2><p class="sec-lead">Les trois chantiers qui comptent le plus, puis le reste. Pour chacun : le type d’outil ou de réglage à revoir, avec des exemples courants. Le bon choix précis dépend de votre volume, de vos canaux et de votre équipe : c’est ce qu’on vérifie ensemble.</p><div class="recos">' + recoHtml + '</div>'
+        : '<div class="allgood"><b>Rien de prioritaire.</b> Vos outils sont les bons, bien réglés et bien reliés. Le prochain gain est sans doute dans la qualité de votre catalogue : la checklist en 29 points vous le dira.</div>') +
+      '<details class="hyp"><summary>Comment ce chiffre est calculé</summary><ul>' +
+        '<li>Pour chaque flux, la part de temps récupérable dépend de vos trois réponses : jusqu’à 40 % si l’information est ressaisie, 20 % si elle passe par un import, 20 % si l’outil ne convient pas, 10 % si le réglage manque.</li>' +
+        '<li>Cette part est plafonnée à 70 % : une partie du travail reste humaine (vérifier, décider, créer).</li>' +
+        '<li>Heures récupérables par semaine × 47 semaines travaillées × votre coût horaire = coût annuel.</li>' +
+        '<li>Jours par mois : heures annuelles ÷ 12 ÷ 7 heures par jour.</li>' +
+        '<li>C’est une estimation à partir de vos réponses, pas un audit. Elle donne un ordre de grandeur pour décider par où commencer.</li>' +
+      '</ul></details>';
+
+    if (fresh) T.track('tulco_resource_complete', { resource: 'calculateur-outils-shopify', eur: Math.round(r.eur), hours: Math.round(r.hours * 10) / 10 });
+  }
+
+  function refreshMoney() {
+    var r = compute();
+    document.getElementById('r-eur').innerHTML = bigEur(r.eur) + '<small>/ an</small>';
+    document.getElementById('rate-out').textContent = rate + ' €/h';
+    var costs = result.querySelectorAll('.grid33.res .cost');
+    result.querySelectorAll('.cost-m').forEach(function (el, i) { el.textContent = fmtEur(r.per[i].eur) + '/an'; });
+    costs.forEach(function (el, i) { el.innerHTML = fmtEur(r.per[i].eur) + '<small>' + fmtNum(r.per[i].hours, 1) + ' h / sem.</small>'; });
+    var sh = result.querySelector('.start-here');
+    if (sh && r.eur > 0) {
+      var top = FLUX.map(function (f, i) { return { i: i, eur: r.per[i].eur }; }).sort(function (x, y) { return y.eur - x.eur; })[0];
+      sh.innerHTML = '<b>Par où commencer : le flux ' + esc(FLUX[top.i].name) + '.</b> C’est lui qui vous coûte le plus (' + fmtEur(top.eur) + ' par an). Traitez un flux à la fois, en commençant par celui-là : le gain arrive vite et finance la suite.';
+    }
+    try { history.replaceState(null, '', '#r=' + code()); } catch (e) { /* ignore */ }
+  }
+
+  function finish(fresh) {
+    try { history.replaceState(null, '', '#r=' + code()); } catch (e) { /* ignore */ }
+    renderResult(fresh);
+    panel.hidden = true; form.hidden = true; intro.hidden = true;
+    result.hidden = false; after.hidden = false;
+    initLeadOnce();
+    window.scrollTo({ top: window.scrollY + result.getBoundingClientRect().top - 84, behavior: 'auto' });
+  }
+
+  result.addEventListener('input', function (e) {
+    if (e.target.id === 'rate') { rate = parseInt(e.target.value, 10) || DEFAULT_RATE; refreshMoney(); }
+  });
+  result.addEventListener('click', function (e) {
+    if (e.target.closest('[data-edit]')) { start(0); return; }
+    if (e.target.closest('[data-restart]')) {
+      answers = FLUX.map(function () { return { outil: null, reglage: null, lien: null }; });
+      hours = FLUX.map(function (f) { return f.hours; }); rate = DEFAULT_RATE;
+      try { history.replaceState(null, '', window.location.pathname); } catch (err) { /* ignore */ }
+      start(0); return;
+    }
+    if (e.target.closest('[data-print]')) { window.print(); return; }
+    var copy = e.target.closest('[data-copy]');
+    if (copy) {
+      var url = window.location.href;
+      var ok = function () { copy.textContent = 'Lien copié'; setTimeout(function () { copy.textContent = 'Copier le lien du résultat'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, function () { window.prompt('Copiez ce lien :', url); });
+      else window.prompt('Copiez ce lien :', url);
+    }
+  });
+
+  /* ---------- Formulaire optionnel ---------- */
+  var leadReady = false;
+  function initLeadOnce() {
+    if (leadReady) { lead.hidden = !lead.dataset.enabled; return; }
+    leadReady = true;
+    T.initLeadForm({
+      section: lead,
+      form: document.getElementById('lead-form'),
+      resource: 'calculateur-outils-shopify',
+      label: 'Calculateur outils Shopify',
+      getResult: function () {
+        var r = compute();
+        var lab = { a: 'bien', b: 'à revoir', c: 'prioritaire' };
+        return {
+          summary: 'Coût estimé ' + Math.round(r.eur) + ' € par an (' + fmtNum(r.hours, 1) + ' h/sem. récupérables, ' + rate + ' €/h). ' +
+            FLUX.map(function (f, i) { return f.name + ' ' + Math.round(r.per[i].eur) + ' €'; }).join(', ') + '.',
+          details: FLUX.map(function (f, i) {
+            return f.name + ' (' + hours[i] + ' h/sem.) : outil ' + lab[answers[i].outil] + ', réglage ' + lab[answers[i].reglage] + ', connexion ' + lab[answers[i].lien];
+          })
+        };
+      }
+    });
+    if (!lead.hidden) lead.dataset.enabled = '1';
+  }
+
+  /* ---------- Lien partagé (#r=abcabcabc-4.6.3-30) ---------- */
+  var m = /^#r=([abc]{9})-(\d{1,2})\.(\d{1,2})\.(\d{1,2})-(\d{2,3})$/.exec(window.location.hash);
+  if (m) {
+    var s = m[1];
+    answers = FLUX.map(function (f, i) { return { outil: s[i * 3], reglage: s[i * 3 + 1], lien: s[i * 3 + 2] }; });
+    hours = [m[2], m[3], m[4]].map(function (x) { return Math.min(40, parseInt(x, 10)); });
+    rate = Math.max(20, Math.min(120, parseInt(m[5], 10)));
+    T.track('tulco_resource_open_result', { resource: 'calculateur-outils-shopify' });
+    finish(false);
+  }
+})();
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "80d2908130124f65a2abf7e83f87853b"}'></script>
+</body>
+</html>
