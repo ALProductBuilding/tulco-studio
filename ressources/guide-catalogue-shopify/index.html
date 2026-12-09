@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Consentement cookies + Google Tag Manager (chargé seulement après accord) -->
+<script src="../../tulco-prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Structurer son catalogue Shopify : les 8 piliers (guide 2026) · Tulco Studio</title>
+<meta name="description" content="Catégories, attributs, collections, synchronisations ERP et PIM, SEO : le cadre complet pour structurer un catalogue Shopify qui tient, avec les limites Shopify à connaître et l'ordre de mise en œuvre pour une PME.">
+<link rel="canonical" href="https://www.tulcostudio.fr/ressources/guide-catalogue-shopify/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.tulcostudio.fr/ressources/guide-catalogue-shopify/">
+<meta property="og:site_name" content="Tulco Studio">
+<meta property="og:title" content="Structurer son catalogue Shopify : les 8 piliers">
+<meta property="og:description" content="Le cadre que j'utilise pour auditer le catalogue des marques sur Shopify, de l'identifiant produit au SEO.">
+<meta property="og:image" content="https://www.tulcostudio.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.tulcostudio.fr/og.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Structurer son catalogue Shopify : les 8 piliers","inLanguage":"fr-FR","datePublished":"2026-12-09","dateModified":"2026-12-09","author":{"@type":"Person","name":"Antoine Luizet","url":"https://www.linkedin.com/in/antoine-luizet/"},"publisher":{"@type":"Organization","name":"Tulco Studio","url":"https://www.tulcostudio.fr/"},"mainEntityOfPage":"https://www.tulcostudio.fr/ressources/guide-catalogue-shopify/","image":"https://www.tulcostudio.fr/og.png"}
+</script>
+<link rel="stylesheet" href="../../_ds/tulco-studio-design-system-ac57761c-6fe0-4334-b0b5-43eeedf96779/styles.css">
+<link rel="stylesheet" href="../assets/ressources.css">
+<style>
+  .article-wrap { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--border-default); }
+  .article-layout { display: grid; grid-template-columns: 240px minmax(0, 720px); gap: clamp(32px, 5vw, 72px); justify-content: center; }
+  @media (max-width: 1000px) { .article-layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
+  .toc { position: sticky; top: 96px; align-self: start; font-size: 13px; }
+  .toc .eyebrow { margin-bottom: 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--border-default); }
+  .toc a { display: block; padding: 6px 0 6px 14px; margin-left: -1px; border-left: 2px solid transparent; color: var(--text-secondary); text-decoration: none; line-height: 1.4; }
+  .toc a:hover { color: var(--text-primary); }
+  .toc a.on { color: var(--accent); border-left-color: var(--accent); }
+  .toc .toc-cta a { color: var(--accent); padding: 0; margin: 0; border: 0; }
+  .toc .toc-cta { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border-default); display: flex; flex-direction: column; gap: 10px; }
+
+  .article { font-size: 17px; line-height: 1.7; color: var(--text-secondary); }
+  .article > *:first-child { margin-top: 0; }
+  .article h2 { margin: 56px 0 16px; padding-top: 24px; border-top: 1px solid var(--border-default); font-size: clamp(24px, 2.8vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: var(--tracking-heading); color: var(--text-primary); scroll-margin-top: 90px; }
+  .article h2 .num { display: block; margin-bottom: 8px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+  .article h3 { margin: 32px 0 10px; font-size: 19px; font-weight: 600; letter-spacing: var(--tracking-heading); color: var(--text-primary); }
+  .article p { margin: 0 0 16px; }
+  .article strong { color: var(--text-primary); font-weight: 600; }
+  .article ul, .article ol { margin: 0 0 18px; padding-left: 22px; }
+  .article li { margin-bottom: 8px; }
+  .article code { font-family: var(--font-mono); font-size: 0.86em; color: var(--text-primary); background: var(--bg-subtle); padding: 1px 5px; }
+  .article .tldr { margin: 0 0 8px; padding: 22px 24px; border: 1px solid var(--border-default); border-top: var(--rule-accent) solid var(--accent); background: var(--white); }
+  .article .tldr p:last-child, .article .tldr ul:last-child { margin-bottom: 0; }
+  .article .tldr .eyebrow { margin-bottom: 10px; }
+  .article .note { margin: 20px 0; padding: 16px 18px; border: 1px solid var(--border-default); border-left: var(--rule-accent) solid var(--accent); background: var(--surface-tint); font-size: 15px; line-height: 1.6; }
+  .article .note.warn { border-left-color: var(--warning); background: var(--warning-bg); }
+  .article .note p:last-child { margin: 0; }
+  .table-wrap { overflow-x: auto; margin: 8px 0 22px; border: 1px solid var(--border-default); }
+  .article table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; min-width: 520px; }
+  .article th, .article td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+  .article th { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-primary); background: var(--bg-subtle); }
+  .article tr:last-child td { border-bottom: 0; }
+  .article td:first-child { color: var(--text-primary); }
+  .steps { list-style: none; padding: 0 !important; counter-reset: s; border: 1px solid var(--border-default); }
+  .steps li { counter-increment: s; position: relative; margin: 0 !important; padding: 14px 16px 14px 56px; border-bottom: 1px solid var(--border-default); font-size: 15.5px; }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 16px; top: 15px; font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--accent); }
+  .inline-cta { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; margin: 28px 0; padding: 20px 22px; background: var(--white); border: 1px solid var(--border-default); border-top: var(--rule-accent) solid var(--accent); }
+  .inline-cta p { margin: 0; font-size: 15px; line-height: 1.55; }
+  .inline-cta strong { display: block; margin-bottom: 2px; }
+  @media (max-width: 600px) { .inline-cta { grid-template-columns: 1fr; } }
+  .sources { font-size: 13.5px; line-height: 1.6; }
+  .sources li { margin-bottom: 6px; word-break: break-word; }
+  .byline { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../" aria-label="Tulco Studio, accueil">
+      <svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#14171C">Tulco</tspan><tspan font-weight="400" fill="#14171C" dx="6" letter-spacing="-1">Studio</tspan></text></svg>
+    </a>
+    <nav class="site-nav" aria-label="Navigation">
+      <a class="nav-link hide-sm" href="../../">Le studio</a>
+      <a class="nav-link" href="../">Ressources</a>
+      <a class="btn btn-sm" href="../../#book">Réserver 30 min</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></svg></div>
+    <div class="wrap hero-inner">
+      <a class="link-mono crumb" href="../">← Toutes les ressources</a>
+      <p class="eyebrow">Guide · 12 minutes de lecture</p>
+      <h1>Structurer son catalogue Shopify : les 8 piliers.</h1>
+      <p class="lead">Catégories, attributs, collections, synchronisations avec l'ERP ou le PIM, référencement : le cadre que j'utilise pour auditer le catalogue des marques que j'accompagne.</p>
+      <div class="byline"><span>Antoine Luizet</span><span>Publié le 9 décembre 2026</span><span>Sources en fin de page</span></div>
+    </div>
+  </section>
+
+  <section class="article-wrap">
+    <div class="wrap">
+      <div class="article-layout">
+        <nav class="toc" aria-label="Sommaire">
+          <p class="eyebrow">Sommaire</p>
+          <ol>
+            <li><a href="#principe">L'idée directrice</a></li>
+            <li><a href="#fondamentaux">Les fondamentaux</a></li>
+            <li><a href="#limites">Les limites Shopify</a></li>
+            <li><a href="#pilier-1">1 · Un modèle hors canal</a></li>
+            <li><a href="#pilier-2">2 · Un identifiant pivot</a></li>
+            <li><a href="#pilier-3">3 · Un maître par champ</a></li>
+            <li><a href="#pilier-4">4 · La carte des outils</a></li>
+            <li><a href="#pilier-5">5 · Une couche dérivée</a></li>
+            <li><a href="#pilier-6">6 · Des collections calculées</a></li>
+            <li><a href="#pilier-7">7 · La gouvernance</a></li>
+            <li><a href="#pilier-8">8 · Le SEO</a></li>
+            <li><a href="#ordre">Par où commencer</a></li>
+            <li><a href="#sources">Sources</a></li>
+          </ol>
+          <div class="toc-cta">
+            <a class="link-mono" href="../checklist-catalogue-shopify/">→ La checklist en 29 points</a>
+            <a class="link-mono" href="../diagnostic-shopify-erp-pim/">→ Diagnostic ERP / PIM</a>
+          </div>
+        </nav>
+
+        <article class="article">
+          <div class="tldr">
+            <p class="eyebrow">En bref</p>
+            <ul>
+              <li>Construisez <strong>un modèle de référence unique</strong>, indépendant de tout canal, puis laissez chaque outil le lire à sa façon. Pas l'inverse.</li>
+              <li><strong>Un seul système crée les produits, un seul système écrit chaque champ.</strong> La plupart des catalogues qui dérivent enfreignent l'une de ces deux règles.</li>
+              <li>Catégorie, attribut et collection sont <strong>trois objets distincts</strong>. Les confondre coûte en navigation, en filtres et en SEO.</li>
+              <li>Les tags et les collections sont <strong>calculés</strong> à partir des champs de référence, jamais saisis à la main.</li>
+            </ul>
+          </div>
+
+          <h2 id="principe"><span class="num">Point de départ</span>L'idée directrice</h2>
+          <p>L'erreur classique consiste à concevoir le catalogue en fonction de chaque outil : une structure pour Shopify, une autre pour Google, une troisième pour l'ERP. On finit aligné sur l'outil le moins capable de la stack, et chaque nouveau branchement casse quelque chose.</p>
+          <p>La bonne approche est inverse : <strong>un modèle de référence unique, indépendant de tout canal</strong>, puis un contrat de lecture par outil, généré automatiquement. Dès qu'un PIM existe, Shopify n'est d'ailleurs plus la source de vérité du produit : c'est un canal de publication parmi d'autres, au même titre que Google, Meta ou Shopify Catalog.</p>
+
+          <h2 id="fondamentaux"><span class="num">Les bases</span>Les fondamentaux</h2>
+          <h3>Catégorie, attribut, collection : trois objets distincts</h3>
+          <ul>
+            <li><strong>La catégorie</strong> dit ce qu'est le produit. Elle est stable et unique.</li>
+            <li><strong>L'attribut</strong> est une caractéristique combinable, à valeurs contrôlées. C'est lui qui alimente les filtres.</li>
+            <li><strong>La collection</strong> est un regroupement commercial ou éditorial.</li>
+          </ul>
+          <p>L'erreur la plus répandue consiste à transformer des attributs en catégories. Baymard Institute relève que 79 % des sites utilisent des catégories là où il faudrait des filtres. Et l'enjeu n'est pas cosmétique : sur des listes produits mal outillées, Baymard mesure 67 à 90 % d'abandon, contre 17 à 33 % sur des sites à peine optimisés. Ce sont des repères tirés de grands sites, pas une promesse de gain pour une PME, mais l'ordre de grandeur parle.</p>
+          <h3>Le rôle de chaque catégorie</h3>
+          <p>Le category management distingue quatre rôles : destination, routine, saisonnière, convenience. Le rôle oriente la profondeur d'assortiment, le prix et la visibilité. Pour une marque de parfums, par exemple : les eaux de parfum sont la destination, les recharges la routine, les coffrets de Noël la saison, les bougies la convenience.</p>
+          <h3>Un arbre à taille humaine</h3>
+          <p>Pour une PME, 3 à 4 niveaux suffisent, avec une dizaine de sous-catégories au maximum par niveau et au moins une dizaine de produits par feuille.</p>
+          <h3>Des variantes réservées aux axes qui comptent</h3>
+          <p>Une variante se justifie quand l'axe change le prix ou le stock : la taille, la contenance. Tout le reste est un attribut.</p>
+
+          <h2 id="limites"><span class="num">À connaître</span>Les limites Shopify</h2>
+          <p>Elles évoluent souvent. Voici l'état relevé en novembre 2026 : vérifiez-les avant tout projet.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Élément</th><th>Limite</th></tr></thead>
+              <tbody>
+                <tr><td>Variantes par produit</td><td>2 048 sur tous les plans (depuis le 15 octobre 2025), 3 options au maximum</td></tr>
+                <tr><td>Thèmes Liquid</td><td>250 variantes lues par <code>product.variants</code> ; certaines apps tierces plafonnent encore à 100</td></tr>
+                <tr><td>Combined listings</td><td>Shopify Plus uniquement ; les produits enfants sont exclus des filtres d'options de Search &amp; Discovery</td></tr>
+                <tr><td>Shopify Bundles</td><td>Bundles fixes, 30 composants au maximum, pas de mix-and-match natif</td></tr>
+                <tr><td>Search &amp; Discovery</td><td>25 filtres pour toute la boutique ; aucun filtre affiché sur une collection de plus de 5 000 produits</td></tr>
+                <tr><td>Metafields en condition de collection</td><td>Option « utiliser comme condition » à activer ; 128 définitions au maximum par objet</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="pilier-1"><span class="num">Pilier 1</span>Un modèle de référence hors canal</h2>
+          <p>La hiérarchie interne, le dictionnaire d'attributs et le modèle parent/variantes vivent dans le PIM, ou dans l'ERP en l'absence de PIM. La catégorie standard Shopify, la catégorie Google et le catalogue Meta sont des <strong>correspondances de sortie</strong>, toutes au même niveau.</p>
+          <p>Le cœur du modèle, c'est le <strong>dictionnaire d'attributs</strong>. Pour chaque attribut :</p>
+          <ul>
+            <li>un nom et une définition ;</li>
+            <li>un type (liste, nombre, booléen, référence) et des valeurs autorisées ;</li>
+            <li>une unité ;</li>
+            <li>un caractère obligatoire ou non, et les catégories concernées ;</li>
+            <li>un usage : filtre, fiche produit, flux, SEO ;</li>
+            <li>un propriétaire.</li>
+          </ul>
+          <p>Trois règles pratiques. Préférez les attributs de la taxonomie standard Shopify (les category metafields) avant de créer des metafields personnalisés : ils sont lus nativement par les canaux. Utilisez des metaobjects pour les valeurs riches, comme une couleur avec sa pastille ou une note olfactive avec sa description. Et distinguez les attributs universels (marque, couleur, matière) des attributs propres à une catégorie (famille olfactive, concentration).</p>
+
+          <h2 id="pilier-2"><span class="num">Pilier 2</span>Un identifiant pivot unique</h2>
+          <p>Un SKU unique par variante, plus un identifiant de modèle parent. Cet identifiant parent sert d'<code>item_group_id</code> pour Google et Meta, et de <code>productGroupID</code> dans les données structurées (voir le pilier 8).</p>
+          <p>Le SKU compte parce que les connecteurs rapprochent les fiches par lui : c'est le cas, par exemple, du connecteur Celigo entre NetSuite et Shopify. Construisez-le selon une grammaire stable (famille, modèle, variante), sans information changeante comme le prix ou la saison.</p>
+          <div class="note"><p><strong>Règle d'or :</strong> un seul système a le droit de créer des produits. Les autres mettent à jour.</p></div>
+
+          <h2 id="pilier-3"><span class="num">Pilier 3</span>Un maître par champ, pas par outil</h2>
+          <p>On entend souvent « l'ERP est maître du produit ». C'est trop grossier : la maîtrise se décide <strong>champ par champ</strong>. Voici la répartition qui fonctionne selon l'architecture.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Donnée</th><th>ERP seul</th><th>PIM seul</th><th>ERP + PIM</th></tr></thead>
+              <tbody>
+                <tr><td>SKU, code-barres, coût, poids, code douanier</td><td>ERP</td><td>PIM</td><td>ERP</td></tr>
+                <tr><td>Stock</td><td>ERP</td><td>Shopify ou WMS</td><td>ERP</td></tr>
+                <tr><td>Attributs, textes, médias</td><td>Shopify</td><td>PIM</td><td>PIM</td></tr>
+                <tr><td>Correspondances de taxonomie</td><td>Shopify</td><td>PIM</td><td>PIM</td></tr>
+                <tr><td>Handle, meta title, meta description</td><td>Shopify</td><td>PIM</td><td>PIM</td></tr>
+                <tr><td>Collection principale (fil d'Ariane)</td><td colspan="3">Dérivée de la famille interne, écrite dans Shopify par règle</td></tr>
+                <tr><td>Collections, menus, filtres</td><td>Shopify</td><td>Shopify</td><td>Shopify</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Deux conséquences directes. Avec un PIM, on ne modifie jamais à la main dans Shopify un champ qu'il gère : la synchronisation suivante l'écrase. Et le handle (l'URL du produit) n'est jamais géré par l'ERP.</p>
+          <div class="inline-cta">
+            <p><strong>Shopify seul, avec un ERP, avec un PIM ?</strong>Le diagnostic vous situe en 10 questions et vous donne la répartition qui vous correspond.</p>
+            <a class="btn" href="../diagnostic-shopify-erp-pim/">Faire le diagnostic</a>
+          </div>
+
+          <h2 id="pilier-4"><span class="num">Pilier 4</span>La carte des outils qui lisent la donnée</h2>
+          <p>Recensez chaque outil qui lit ou écrit de la donnée produit : PIM, ERP, app de flux, emailing, automatisations, moteur de recherche. Chacun lit des champs différents, et chacun a ses angles morts. Deux exemples documentés par les éditeurs eux-mêmes :</p>
+          <ul>
+            <li><strong>Akeneo App for Shopify</strong> ne synchronise les catégories qu'en tags ou en metafields, pas en collections, à cause du décalage entre un modèle hiérarchique et le modèle de collections de Shopify. Taxonomie, metafields, metaobjects, multilingue et Markets sont pris en charge ; bundles et combined listings ne le sont pas.</li>
+            <li><strong>Celigo (NetSuite vers Shopify)</strong> exige que la définition du metafield existe dans Shopify avant la synchronisation, avec un namespace et une clé identiques, casse comprise. La valeur est transmise sans validation.</li>
+          </ul>
+          <p>Pour chaque client, je remplis une matrice simple : outil, rôle, champs lus, champs écrits, sens, fréquence, clé de rapprochement, limites connues, propriétaire. C'est le document qui évite les mauvaises surprises au premier branchement.</p>
+
+          <h2 id="pilier-5"><span class="num">Pilier 5</span>Une couche de compatibilité dérivée</h2>
+          <p>Tags, type de produit, catégorie Google et valeurs envoyées aux outils marketing sont <strong>générés depuis les champs de référence, jamais saisis à la main</strong>. Les tags deviennent une sortie, plus une entrée.</p>
+          <p>Documentez des préfixes (par exemple <code>attr_</code> pour les attributs dérivés, <code>op_</code> pour les opérations commerciales temporaires) pour savoir d'où vient chaque tag. La génération peut passer par les règles du PIM, par Shopify Flow planifié ou par n8n. Côté SEO, ces tags dérivés sont bloqués à l'exploration (pilier 8).</p>
+
+          <h2 id="pilier-6"><span class="num">Pilier 6</span>Des collections calculées dans Shopify</h2>
+          <p>Les collections sont des règles appliquées sur les champs de référence, jamais un objet géré dans l'ERP ou le PIM. On en distingue deux familles :</p>
+          <ul>
+            <li><strong>Les collections structurelles</strong> reproduisent l'arbre produit : handle figé, texte rédigé, indexées, présentes dans le menu.</li>
+            <li><strong>Les collections commerciales</strong> servent l'animation (nouveautés, soldes, idées cadeaux) sur un handle permanent réutilisé d'une année sur l'autre. Les collections manuelles sont réservées aux sélections éditoriales courtes.</li>
+          </ul>
+          <p>Côté navigation, deux repères Baymard : mettez les catégories produit au premier niveau du menu mobile (22 % des sites ne le font pas) et prévoyez un filtre pour chaque information affichée dans les listes (38 % des sites ne le font pas). Dans Search &amp; Discovery, 6 à 10 filtres utiles, construits sur des metafields, valent mieux que 25 filtres approximatifs.</p>
+
+          <h2 id="pilier-7"><span class="num">Pilier 7</span>Une gouvernance du changement</h2>
+          <p>Renommer un attribut ou ajouter une valeur se répercute dans tous les outils branchés. Sans règles, le catalogue se dégrade un peu à chaque modification.</p>
+          <ul>
+            <li>Une convention de namespace et une convention de titres (marque, nom, type, attribut distinctif ; titres de variantes avec leurs détails distinctifs, que Google exige).</li>
+            <li>Un journal des changements d'attributs et de valeurs, et un test sur échantillon avant diffusion.</li>
+            <li>Des champs obligatoires par catégorie avant publication, avec une cible d'au moins 95 % de complétude sur les attributs filtrables.</li>
+            <li>Une surveillance automatique : écarts entre ERP, PIM et Shopify, fiches incomplètes, produits sans catégorie, rejets Merchant Center et Meta, erreurs Search Console.</li>
+            <li>Une revue des correspondances à chaque version de la taxonomie Shopify (trimestrielle), et un audit complet deux fois par an.</li>
+          </ul>
+          <p>Retenez enfin que toute restructuration de collections est une <strong>migration d'URL</strong> : export des handles, plan de redirections, contrôle Search Console.</p>
+          <div class="note warn"><p>Ordre de grandeur de l'enjeu, à prendre avec le recul nécessaire puisqu'il vient d'un éditeur de PIM : selon le rapport consommateurs 2025 de Salsify, 54 % des acheteurs ont abandonné un achat à cause d'informations incohérentes entre sites, et 71 % ont déjà retourné un article à cause d'un contenu produit incorrect.</p></div>
+
+          <h2 id="pilier-8"><span class="num">Pilier 8</span>L'impact de la structure sur le SEO</h2>
+          <h3>Les collections sont les seules pages de liste indexables</h3>
+          <p>La catégorie standard Shopify ne crée aucune page. Votre hiérarchie doit donc exister sous forme de collections structurelles, sinon Google ne la voit pas. Pour les collections commerciales, réutilisez un handle permanent (<code>/collections/soldes</code>, pas <code>soldes-2025</code>), sinon chaque édition repart de zéro.</p>
+          <h3>Les filtres ne se positionnent pas, et c'est voulu</h3>
+          <p>Les URL filtrées pointent en canonique vers la collection de base, et le robots.txt par défaut bloque le tri et les combinaisons de tags. Quand une combinaison a une vraie demande de recherche (« parfum boisé », par exemple), créez une collection automatisée dédiée sur une règle de metafield, avec handle et texte propres. C'est là que des attributs bien typés rapportent.</p>
+          <h3>Les pages de tags gaspillent l'exploration</h3>
+          <p>Shopify génère une page pour chaque tag utilisé dans une collection. Ces pages sont généralement explorables et indexables : des doublons pauvres. Bloquez les tags dérivés dans <code>robots.txt.liquid</code> et ne les liez jamais depuis le thème.</p>
+          <h3>Les handles, première victime des synchros</h3>
+          <p>Sans handle fourni explicitement, Shopify le construit à partir du titre. Un ERP qui crée le produit avec sa désignation interne fige une URL du type <code>/products/edp-bois-50ml-ref0042</code>. Règles : le handle est écrit une seule fois par son propriétaire (PIM ou marketing), tout changement passe par l'option de redirection automatique de l'API (<code>redirectNewHandle</code>), le meta title est séparé du titre produit, et le connecteur est testé sur un échantillon avant la première synchro complète. Certains connecteurs suppriment puis recréent un produit au lieu de le mettre à jour : nouvel identifiant, nouvelle URL, avis et historique perdus.</p>
+          <h3>Maillage interne et fil d'Ariane</h3>
+          <p>Des thèmes comme Dawn utilisent des liens produit scopés à la collection : les cartes pointent vers <code>/collections/x/products/y</code>, qui n'est pas l'URL canonique. Corrigez le thème pour lier directement vers <code>/products/</code>. Et comme Shopify ne donne pas de collection parente à un produit, ajoutez un metafield « collection principale » qui alimente le fil d'Ariane et le balisage <code>BreadcrumbList</code>.</p>
+          <h3>Variantes et données structurées</h3>
+          <p>Google prend en charge le balisage <code>ProductGroup</code> avec <code>hasVariant</code>, <code>variesBy</code> et <code>productGroupID</code>, ce dernier étant le même identifiant parent qu'au pilier 2. Beaucoup de thèmes ne produisent qu'un balisage <code>Product</code> simple : vérifiez avec le test des résultats enrichis de Google.</p>
+          <p>Reste un arbitrage à faire en conscience. Une couleur par produit donne une URL indexable propre, qui peut se positionner sur « produit rouge », mais des contenus quasi identiques à différencier. Une couleur par variante donne une seule URL qui concentre les signaux.</p>
+          <h3>Les canaux IA</h3>
+          <p>Shopify Catalog rattache vos produits à la taxonomie standard pour les diffuser dans les assistants IA (ChatGPT, Copilot, Google AI Mode, Gemini), activés par défaut pour les boutiques éligibles. La catégorie standard et les attributs conditionnent donc aussi votre visibilité dans ces canaux ; les metafields personnalisés y passent par le Catalog Mapping.</p>
+
+          <h2 id="ordre"><span class="num">Mise en œuvre</span>Par où commencer</h2>
+          <p>L'ordre compte : chaque étape s'appuie sur la précédente. Pour une PME, voici celui que je suis.</p>
+          <ol class="steps">
+            <li><strong>Cartographie :</strong> inventaire des outils et matrice de qui lit quoi (pilier 4).</li>
+            <li><strong>Identifiants :</strong> SKU uniques, identifiant parent, dédoublonnage.</li>
+            <li><strong>Maîtrise des champs :</strong> répartition champ par champ, suppression des écritures concurrentes.</li>
+            <li><strong>Modèle de référence :</strong> arbre, rôles de catégories, dictionnaire d'attributs, correspondances Shopify, Google et Meta.</li>
+            <li><strong>Shopify :</strong> catégorie standard, définitions de metafields (avant les synchros), collections structurelles, filtres.</li>
+            <li><strong>Couche dérivée :</strong> génération des tags et des types, règles robots.</li>
+            <li><strong>SEO :</strong> handles, meta, collection principale, données structurées, redirections.</li>
+            <li><strong>Surveillance :</strong> contrôles automatiques, Search Console, flux.</li>
+            <li><strong>Plus tard :</strong> un PIM, seulement quand les points de publication se multiplient.</li>
+          </ol>
+          <p>Sur ce dernier point, il n'existe pas de seuil consensuel en nombre de SKU : les seuils publiés viennent presque tous d'éditeurs. Le bon critère est la multiplication des points de publication (canaux, langues, marketplaces, fournisseurs). C'est exactement ce que mesure le <a href="../diagnostic-shopify-erp-pim/">diagnostic ERP / PIM</a>.</p>
+          <div class="inline-cta">
+            <p><strong>Où en est votre catalogue ?</strong>Ce guide en 29 cases à cocher, avec un score par section.</p>
+            <a class="btn" href="../checklist-catalogue-shopify/">Ouvrir la checklist</a>
+          </div>
+
+          <h2 id="sources"><span class="num">Pour vérifier</span>Sources</h2>
+          <p style="font-size:14px">Les limites et comportements d'outils évoluent : ils sont relevés en novembre 2026. Beaucoup de guides Shopify sont écrits par des éditeurs d'apps ; les chiffres Salsify et les seuils de PIM viennent d'éditeurs.</p>
+          <ul class="sources">
+            <li>Baymard Institute : <a href="https://baymard.com/blog/ecommerce-navigation-best-practice" rel="noopener" target="_blank">navigation e-commerce</a>, <a href="https://baymard.com/blog/have-filters-for-list-item-info" rel="noopener" target="_blank">filtres et informations des listes</a>, <a href="https://baymard.com/blog/ecommerce-ux-best-practices" rel="noopener" target="_blank">bonnes pratiques UX</a></li>
+            <li>Shopify, taxonomie et category metafields : <a href="https://help.shopify.com/en/manual/products/details/product-category" rel="noopener" target="_blank">catégorie produit</a>, <a href="https://help.shopify.com/manual/custom-data/metafields/category-metafields" rel="noopener" target="_blank">category metafields</a>, <a href="https://shopify.com/blog/shopify-taxonomy" rel="noopener" target="_blank">Shopify taxonomy</a></li>
+            <li>Shopify : <a href="https://shopify.dev/docs/apps/build/product-merchandising/combined-listings" rel="noopener" target="_blank">combined listings</a>, <a href="https://help.shopify.com/en/manual/products/bundles/shopify-bundles" rel="noopener" target="_blank">Shopify Bundles</a>, <a href="https://help.shopify.com/en/manual/custom-data/metafields/collections" rel="noopener" target="_blank">metafields en condition de collection</a>, <a href="https://shopify.dev/docs/api/admin-graphql/latest/input-objects/productupdateinput" rel="noopener" target="_blank">ProductUpdateInput (handle, redirectNewHandle)</a></li>
+            <li>Shopify Catalog : <a href="https://www.shopify.com/ie/blog/what-is-shopify-catalog" rel="noopener" target="_blank">What is Shopify Catalog</a></li>
+            <li>Google Merchant Center : <a href="https://support.google.com/merchants/answer/6324406" rel="noopener" target="_blank">product_type</a>, <a href="https://support.google.com/merchants/answer/6324436" rel="noopener" target="_blank">google_product_category</a>, <a href="https://support.google.com/merchants/answer/6324507" rel="noopener" target="_blank">item_group_id</a></li>
+            <li>Google Search Central : <a href="https://developers.google.com/search/docs/appearance/structured-data/product-variants" rel="noopener" target="_blank">variantes de produits</a></li>
+            <li>Meta : <a href="https://developers.facebook.com/documentation/ads-commerce/catalog/guides/product-variants" rel="noopener" target="_blank">variantes de produits dans le catalogue</a></li>
+            <li>Akeneo App for Shopify : <a href="https://akeneo.helpjuice.com/shopify-app-feature-coverage" rel="noopener" target="_blank">couverture fonctionnelle</a></li>
+            <li>Celigo NetSuite-Shopify : <a href="https://docs.celigo.com/hc/en-us/articles/50556638271515" rel="noopener" target="_blank">synchronisation des metafields</a></li>
+            <li>SEO Shopify, filtres, tags et canoniques : <a href="https://sherocommerce.com/blogs/insights/faceted-navigation-seo-shopify" rel="noopener" target="_blank">Shero Commerce</a>, <a href="https://shugert.com.mx/resources/shopify-faceted-navigation-crawl-budget" rel="noopener" target="_blank">Shugert (budget d'exploration)</a>, <a href="https://shugert.com.mx/resources/shopify-canonical-tags-shopify-defaults-and-failures" rel="noopener" target="_blank">Shugert (canoniques)</a></li>
+            <li>Catégorisation : <a href="https://www.gs1.org/docs/gpc/GPC_Development_Implementation.pdf" rel="noopener" target="_blank">GS1 GPC</a>, <a href="https://docs.oracle.com/cd/F31241_01/doc.191/f31244/merchandisehierarchy.htm" rel="noopener" target="_blank">Oracle Retail, hiérarchie merchandising</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Vous voulez qu'on regarde votre catalogue ensemble ?</h2>
+      <p>En 30 minutes, je vous dis ce que je traiterais en premier chez vous. Offert, sans engagement.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg btn-on-blue" href="../../#book">Réserver 30 minutes</a>
+        <span class="cta-sign">Antoine Luizet · ex-chef de produit retail (Volcom, Spyder)</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="../../" aria-label="Tulco Studio, accueil"><svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#FFFFFF"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#FFFFFF"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#FFFFFF">Tulco</tspan><tspan font-weight="400" fill="#FFFFFF" fill-opacity="0.6" dx="6" letter-spacing="-1">Studio</tspan></text></svg></a>
+        <p>J'outille les marques sur Shopify pour gagner du temps et grandir : produit, ventes, pilotage.</p>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <span class="col-title">Ressources</span>
+          <a href="../diagnostic-shopify-erp-pim/">Diagnostic ERP / PIM</a>
+          <a href="../checklist-catalogue-shopify/">Checklist catalogue</a>
+          <a href="./">Guide des 8 piliers</a>
+        </div>
+        <div class="col">
+          <span class="col-title">Le studio</span>
+          <a href="../../">Accueil</a>
+          <a href="https://www.linkedin.com/in/antoine-luizet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="../../#book">Réserver 30 min</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tulco Studio · Biarritz</span>
+      <a href="#gestion-cookies">Gestion des cookies</a>
+      <a href="../../confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Sommaire : surligne la section en cours de lecture.
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  if (!('IntersectionObserver' in window) || !links.length) return;
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[en.target.id]; if (a) a.classList.add('on');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) obs.observe(el); });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "80d2908130124f65a2abf7e83f87853b"}'></script>
+</body>
+</html>

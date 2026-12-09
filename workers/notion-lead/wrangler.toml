@@ -1,0 +1,14 @@
+name = "tulco-notion-lead"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Origines autorisées à envoyer le formulaire (séparées par des virgules)
+ALLOWED_ORIGINS = "https://www.tulcostudio.fr,https://tulcostudio.fr,https://alproductbuilding.github.io"
+# Base Notion « CRM » (identifiant de la base, pas un secret)
+NOTION_DATABASE_ID = "9dbb1ee58e0c83bda57f818825ce7c4f"
+# Statut donné aux nouvelles fiches
+NOTION_STATUS = "À contacter 📝"
+
+# Secret à définir une fois, jamais dans ce fichier :
+#   npx wrangler secret put NOTION_TOKEN

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Consentement cookies + Google Tag Manager (chargé seulement après accord) -->
+<script src="../../tulco-prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Checklist : l'audit de votre catalogue Shopify en 29 points · Tulco Studio</title>
+<meta name="description" content="29 points de contrôle pour auditer votre catalogue Shopify : identifiants, attributs, variantes, synchros ERP et PIM, collections, SEO, flux. Score de maturité immédiat, version imprimable.">
+<link rel="canonical" href="https://www.tulcostudio.fr/ressources/checklist-catalogue-shopify/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tulcostudio.fr/ressources/checklist-catalogue-shopify/">
+<meta property="og:site_name" content="Tulco Studio">
+<meta property="og:title" content="L'audit de votre catalogue Shopify en 29 points">
+<meta property="og:description" content="Cochez ce qui est en place, obtenez votre score de maturité section par section.">
+<meta property="og:image" content="https://www.tulcostudio.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.tulcostudio.fr/og.png">
+<link rel="stylesheet" href="../../_ds/tulco-studio-design-system-ac57761c-6fe0-4334-b0b5-43eeedf96779/styles.css">
+<link rel="stylesheet" href="../assets/ressources.css">
+<style>
+  .ck-wrap { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(48px, 7vw, 88px); background: var(--bg-subtle); border-bottom: 1px solid var(--border-default); }
+  .ck-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 960px) { .ck-layout { grid-template-columns: 1fr; } }
+  .score-card { position: sticky; top: 88px; padding: 24px; }
+  @media (max-width: 960px) {
+    .score-card { top: 62px; z-index: 5; padding: 12px 16px; box-shadow: var(--shadow-md); }
+    .score-card .eyebrow, .score-card .sec-bars, .score-card .score-actions, .score-card .saved-note, .score-card .level p { display: none; }
+    .score-card .score-big { margin: 0 0 8px; }
+    .score-card .score-big strong { font-size: 30px; }
+    .score-card .level { margin-top: 8px; padding-top: 0; border-top: 0; }
+  }
+  .score-big { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 12px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .score-big strong { font-size: 56px; font-weight: 600; line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
+  .score-big span { font-size: 18px; color: var(--text-tertiary); }
+  .score-big em { font-style: normal; margin-left: auto; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .pct-bar { height: 6px; background: var(--border-default); }
+  .pct-bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width var(--duration-slow) var(--ease-out); }
+  .level { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-default); }
+  .level b { font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-primary); }
+  .level p { margin: 6px 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
+  .sec-bars { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid var(--border-default); display: flex; flex-direction: column; gap: 10px; }
+  .sec-bars li { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 12.5px; color: var(--text-secondary); cursor: pointer; }
+  .sec-bars li:hover .nm { color: var(--accent); }
+  .sec-bars b { font-size: 12px; color: var(--text-primary); }
+  .sec-bars i { grid-column: 1 / -1; height: 4px; background: var(--border-default); }
+  .sec-bars s { display: block; height: 100%; width: 0; background: var(--accent); text-decoration: none; transition: width var(--duration-slow) var(--ease-out); }
+  .score-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border-default); }
+  .saved-note { margin: 12px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-tertiary); }
+
+  .ck-secs { display: flex; flex-direction: column; gap: 16px; }
+  .ck-sec { scroll-margin-top: 90px; }
+  .ck-sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--border-default); }
+  .ck-sec-head h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: var(--tracking-heading); display: flex; gap: 12px; align-items: baseline; }
+  .ck-sec-head h2 span { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .ck-sec-count { font-size: 12px; font-weight: 600; color: var(--text-tertiary); white-space: nowrap; }
+  .ck-sec.full .ck-sec-count { color: var(--success); }
+  .ck-list { list-style: none; margin: 0; padding: 0; }
+  .ck-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; padding: 14px 22px; border-bottom: 1px solid var(--border-default); }
+  .ck-item:last-child { border-bottom: 0; }
+  .ck-main { display: flex; gap: 14px; align-items: flex-start; cursor: pointer; }
+  .ck-box { appearance: none; -webkit-appearance: none; flex: none; width: 20px; height: 20px; margin: 1px 0 0; border: 1.5px solid var(--border-strong); border-radius: var(--radius-md); background: var(--white); cursor: pointer; display: grid; place-content: center; transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out); }
+  .ck-box::after { content: ""; width: 10px; height: 6px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; }
+  .ck-box:checked { background: var(--accent); border-color: var(--accent); }
+  .ck-box:checked::after { opacity: 1; }
+  .ck-box:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ck-title { font-size: var(--text-base); line-height: 1.5; color: var(--text-primary); }
+  .ck-item.done .ck-title { color: var(--text-secondary); }
+  .ck-na { align-self: start; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; color: var(--text-tertiary); background: transparent; border: 1px solid var(--border-default); padding: 4px 7px; cursor: pointer; }
+  .ck-na:hover { border-color: var(--border-strong); color: var(--text-primary); }
+  .ck-na[aria-pressed="true"] { background: var(--text-primary); border-color: var(--text-primary); color: #fff; }
+  .ck-item.na .ck-title { color: var(--text-disabled); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .ck-item.na .ck-box { opacity: 0.35; pointer-events: none; }
+  .ck-why { grid-column: 1 / -1; padding-left: 34px; }
+  .ck-why summary { display: inline-block; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); cursor: pointer; list-style: none; }
+  .ck-why summary::-webkit-details-marker { display: none; }
+  .ck-why summary::after { content: " +"; }
+  .ck-why[open] summary::after { content: " −"; }
+  .ck-why p { margin: 8px 0 2px; font-size: var(--text-sm); line-height: 1.6; color: var(--text-secondary); max-width: 640px; }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 760px) { .next-grid { grid-template-columns: 1fr; } }
+  .after-title { margin: 44px 0 0; font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: var(--tracking-heading); }
+  @media print {
+    .ck-wrap { background: none; padding: 0; }
+    .ck-layout { grid-template-columns: 1fr; }
+    .score-card { position: static; }
+    .ck-na, .score-actions, .saved-note, .after, .ck-why summary { display: none !important; }
+    .ck-why p { display: block; }
+    .ck-sec { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../" aria-label="Tulco Studio, accueil">
+      <svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#14171C">Tulco</tspan><tspan font-weight="400" fill="#14171C" dx="6" letter-spacing="-1">Studio</tspan></text></svg>
+    </a>
+    <nav class="site-nav" aria-label="Navigation">
+      <a class="nav-link hide-sm" href="../../">Le studio</a>
+      <a class="nav-link" href="../">Ressources</a>
+      <a class="btn btn-sm" href="../../#book">Réserver 30 min</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></svg></div>
+    <div class="wrap hero-inner">
+      <a class="link-mono crumb" href="../">← Toutes les ressources</a>
+      <p class="eyebrow">Checklist · 15 minutes</p>
+      <h1>L'audit de votre catalogue Shopify, en 29 points.</h1>
+      <p class="lead">Du SKU au référencement, les points de contrôle qui séparent un catalogue qui tient d'un catalogue qu'on rafistole à chaque synchro. Cochez ce qui est en place chez vous, le score se calcule au fur et à mesure.</p>
+      <div class="hero-meta">
+        <span class="chip">8 sections</span>
+        <span class="chip">Score de maturité</span>
+        <span class="chip">Version imprimable</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ck-wrap">
+    <div class="wrap">
+      <div class="ck-layout">
+        <aside class="score-card panel" aria-label="Votre score">
+          <p class="eyebrow">Votre score</p>
+          <div class="score-big" aria-live="polite"><strong id="sc-n">0</strong><span>/ <span id="sc-t">29</span></span><em id="sc-p">0 %</em></div>
+          <div class="pct-bar" aria-hidden="true"><span id="sc-bar"></span></div>
+          <div class="level"><b id="sc-level">À vous de jouer</b><p id="sc-text">Cochez ce qui est en place chez vous. « N/A » retire du calcul un point qui ne vous concerne pas.</p></div>
+          <ul class="sec-bars" id="sec-bars">
+            <li data-sec="0"><span class="nm">Modèle et identifiants</span><b class="mono">0/4</b><i><s></s></i></li>
+            <li data-sec="1"><span class="nm">Attributs et taxonomie</span><b class="mono">0/5</b><i><s></s></i></li>
+            <li data-sec="2"><span class="nm">Variantes</span><b class="mono">0/2</b><i><s></s></i></li>
+            <li data-sec="3"><span class="nm">Synchronisations et outils</span><b class="mono">0/4</b><i><s></s></i></li>
+            <li data-sec="4"><span class="nm">Collections et navigation</span><b class="mono">0/4</b><i><s></s></i></li>
+            <li data-sec="5"><span class="nm">SEO</span><b class="mono">0/6</b><i><s></s></i></li>
+            <li data-sec="6"><span class="nm">Flux et canaux IA</span><b class="mono">0/2</b><i><s></s></i></li>
+            <li data-sec="7"><span class="nm">Gouvernance</span><b class="mono">0/2</b><i><s></s></i></li>
+          </ul>
+          <div class="score-actions no-print">
+            <button type="button" class="link-mono" id="ck-print">Imprimer / PDF</button>
+            <button type="button" class="link-mono" id="ck-reset">Tout décocher</button>
+          </div>
+          <p class="saved-note">Votre progression reste dans ce navigateur. Rien n'est envoyé.</p>
+        </aside>
+
+        <div class="ck-secs">
+      <section class="ck-sec panel" data-sec="0" aria-labelledby="sec-0">
+        <header class="ck-sec-head"><h2 id="sec-0"><span>01</span>Modèle et identifiants</h2><b class="ck-sec-count mono">0 / 4</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="mi1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="mi1"><span class="ck-title">Le système maître de chaque champ est documenté.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Titre, stock, prix, attributs : chaque champ a un seul outil qui l&#x27;écrit. Sans cette règle, deux synchronisations s&#x27;écrasent mutuellement et personne ne sait laquelle a raison.</p></details>
+        </li>
+        <li class="ck-item" data-id="mi2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="mi2"><span class="ck-title">Un seul système crée les produits.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Deux créateurs (Shopify et l&#x27;ERP, ou l&#x27;ERP et le PIM), c&#x27;est la garantie de doublons. Les autres outils mettent à jour, ils ne créent pas.</p></details>
+        </li>
+        <li class="ck-item" data-id="mi3">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="mi3"><span class="ck-title">Les SKU sont uniques, identiques dans tous les outils, sans produit en double.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Le SKU est la clé de rapprochement de la plupart des connecteurs. Construisez-le avec une grammaire stable (famille, modèle, variante), sans information changeante comme le prix ou la saison.</p></details>
+        </li>
+        <li class="ck-item" data-id="mi4">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="mi4"><span class="ck-title">Un identifiant parent existe et alimente item_group_id et productGroupID.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Il regroupe les variantes d&#x27;un même modèle pour Google, Meta et les données structurées. C&#x27;est le même identifiant partout.</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="1" aria-labelledby="sec-1">
+        <header class="ck-sec-head"><h2 id="sec-1"><span>02</span>Attributs et taxonomie</h2><b class="ck-sec-count mono">0 / 5</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="at1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="at1"><span class="ck-title">Un dictionnaire d&#x27;attributs existe : définition, valeurs autorisées, propriétaire, usage.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Chaque attribut a un type (liste, nombre, booléen), une unité, des catégories concernées et un usage (filtre, fiche, flux, SEO). C&#x27;est la base de tout le reste.</p></details>
+        </li>
+        <li class="ck-item" data-id="at2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="at2"><span class="ck-title">100 % des produits ont une catégorie standard Shopify, au niveau le plus fin.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>C&#x27;est elle que lisent les canaux (Google, Meta, canaux IA) et elle débloque les attributs natifs de Shopify. Préférez ces attributs standards aux metafields personnalisés quand ils existent.</p></details>
+        </li>
+        <li class="ck-item" data-id="at3">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="at3"><span class="ck-title">Aucun attribut filtrable n&#x27;existe seulement dans le titre ou les tags.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Une couleur écrite dans le titre ne sert ni aux filtres ni aux flux. Elle doit vivre dans un champ typé.</p></details>
+        </li>
+        <li class="ck-item" data-id="at4">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="at4"><span class="ck-title">Les attributs filtrables sont remplis à 95 % au moins, catégorie par catégorie.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Un filtre « matière » qui ignore un tiers des produits fait plus de mal que de bien : le client en conclut que le produit n&#x27;existe pas.</p></details>
+        </li>
+        <li class="ck-item" data-id="at5">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="at5"><span class="ck-title">Pas de doublons de valeurs (casse, langue, synonymes).</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>« Bleu », « bleu » et « Blue » font trois entrées dans un filtre. Des valeurs contrôlées évitent le problème à la source.</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="2" aria-labelledby="sec-2">
+        <header class="ck-sec-head"><h2 id="sec-2"><span>03</span>Variantes</h2><b class="ck-sec-count mono">0 / 2</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="va1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="va1"><span class="ck-title">Les options de variante correspondent à des axes qui changent le prix ou le stock.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Taille, contenance : oui. Tout le reste est un attribut. Shopify limite à 3 options par produit.</p></details>
+        </li>
+        <li class="ck-item" data-id="va2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="va2"><span class="ck-title">Le thème et les apps supportent le nombre de variantes utilisé.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Shopify accepte jusqu&#x27;à 2 048 variantes par produit, mais les thèmes Liquid n&#x27;en lisent que 250 et certaines apps plafonnent encore à 100 (relevé de novembre 2026).</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="3" aria-labelledby="sec-3">
+        <header class="ck-sec-head"><h2 id="sec-3"><span>04</span>Synchronisations et outils</h2><b class="ck-sec-count mono">0 / 4</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="sy1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="sy1"><span class="ck-title">La liste des outils qui lisent ou écrivent la donnée produit est à jour.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Pour chaque outil : champs lus, champs écrits, sens, fréquence, clé de rapprochement, limites connues, propriétaire. Chaque outil lit des champs différents.</p></details>
+        </li>
+        <li class="ck-item" data-id="sy2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="sy2"><span class="ck-title">Les définitions de metafields existent dans Shopify avant toute synchronisation entrante.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Certains connecteurs ERP l&#x27;exigent, avec un nom identique à la casse près. Sans définition, la valeur n&#x27;arrive pas, ou arrive sans contrôle.</p></details>
+        </li>
+        <li class="ck-item" data-id="sy3">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="sy3"><span class="ck-title">Tags, type de produit et catégorie Google sont générés, jamais saisis à la main.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Les tags deviennent une sortie calculée depuis les champs de référence, plus une entrée. Préfixez-les (attr_, op_) pour savoir d&#x27;où ils viennent.</p></details>
+        </li>
+        <li class="ck-item" data-id="sy4">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="sy4"><span class="ck-title">Le connecteur a été testé sur un échantillon : création, mise à jour, variantes, metafields.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Certains connecteurs suppriment puis recréent un produit au lieu de le mettre à jour : nouvel identifiant, nouvelle URL, avis et historique perdus.</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="4" aria-labelledby="sec-4">
+        <header class="ck-sec-head"><h2 id="sec-4"><span>05</span>Collections et navigation</h2><b class="ck-sec-count mono">0 / 4</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="co1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="co1"><span class="ck-title">Les collections structurelles sont automatisées sur des champs typés, avec handle figé et texte rédigé.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Elles reproduisent votre arbre produit. Ce sont les seules pages de liste que Google peut indexer : la catégorie standard Shopify ne crée aucune page.</p></details>
+        </li>
+        <li class="ck-item" data-id="co2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="co2"><span class="ck-title">Les collections commerciales réutilisent des handles permanents.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>/collections/soldes, pas soldes-2025 : chaque édition hérite de l&#x27;historique de la précédente au lieu de repartir de zéro.</p></details>
+        </li>
+        <li class="ck-item" data-id="co3">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="co3"><span class="ck-title">Les catégories produit sont au premier niveau du menu mobile.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Baymard relève que 22 % des grands sites e-commerce ne le font pas, alors que c&#x27;est le premier geste de navigation sur mobile.</p></details>
+        </li>
+        <li class="ck-item" data-id="co4">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="co4"><span class="ck-title">Chaque information affichée dans les listes produits a son filtre.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Baymard : 38 % des sites ne le font pas. Si l&#x27;information mérite d&#x27;être affichée, elle mérite d&#x27;être filtrable.</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="5" aria-labelledby="sec-5">
+        <header class="ck-sec-head"><h2 id="sec-5"><span>06</span>SEO</h2><b class="ck-sec-count mono">0 / 6</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="se1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="se1"><span class="ck-title">Les handles sont lisibles, gérés par le PIM ou le marketing, jamais par l&#x27;ERP.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Sans handle explicite, Shopify le construit à partir du titre. Un ERP qui crée le produit avec sa désignation interne fige une URL du type /products/edp-bois-50ml-ref0042.</p></details>
+        </li>
+        <li class="ck-item" data-id="se2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="se2"><span class="ck-title">Les cartes produit pointent vers /products/, pas vers une URL de collection.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Certains thèmes, dont Dawn, lient vers /collections/x/products/y, qui n&#x27;est pas l&#x27;URL canonique. Le maillage interne s&#x27;en trouve dilué.</p></details>
+        </li>
+        <li class="ck-item" data-id="se3">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="se3"><span class="ck-title">Une collection principale est définie pour chaque produit (fil d&#x27;Ariane et BreadcrumbList).</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Shopify ne donne pas de collection parente à un produit. Un metafield de référence comble le manque et alimente le fil d&#x27;Ariane.</p></details>
+        </li>
+        <li class="ck-item" data-id="se4">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="se4"><span class="ck-title">Les pages de tags sont bloquées à l&#x27;exploration et jamais liées.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Shopify génère une page pour chaque tag utilisé dans une collection : des doublons pauvres qui consomment le budget d&#x27;exploration.</p></details>
+        </li>
+        <li class="ck-item" data-id="se5">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="se5"><span class="ck-title">Le balisage ProductGroup est validé au test des résultats enrichis de Google.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Beaucoup de thèmes ne produisent qu&#x27;un balisage Product simple. Le balisage ProductGroup relie les variantes entre elles (hasVariant, variesBy, productGroupID).</p></details>
+        </li>
+        <li class="ck-item" data-id="se6">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="se6"><span class="ck-title">Les combinaisons très recherchées ont leur propre collection.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Les URL filtrées ne se positionnent pas, et c&#x27;est voulu. Une combinaison avec une vraie demande (« parfum boisé ») mérite une collection dédiée, avec handle et texte propres.</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="6" aria-labelledby="sec-6">
+        <header class="ck-sec-head"><h2 id="sec-6"><span>07</span>Flux et canaux IA</h2><b class="ck-sec-count mono">0 / 2</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="fl1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="fl1"><span class="ck-title">Merchant Center et Meta n&#x27;affichent pas d&#x27;erreurs de variantes ou de catégorie.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Google exige les détails distinctifs dans chaque titre de variante ; Meta est moins strict. Un flux en erreur, ce sont des produits invisibles.</p></details>
+        </li>
+        <li class="ck-item" data-id="fl2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="fl2"><span class="ck-title">Shopify Catalog ne rejette aucun produit, et les metafields clés sont mappés.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Shopify Catalog s&#x27;appuie sur la taxonomie standard pour diffuser vos produits dans les assistants IA. Les metafields personnalisés passent par le Catalog Mapping.</p></details>
+        </li>
+        </ul>
+      </section>
+      <section class="ck-sec panel" data-sec="7" aria-labelledby="sec-7">
+        <header class="ck-sec-head"><h2 id="sec-7"><span>08</span>Gouvernance</h2><b class="ck-sec-count mono">0 / 2</b></header>
+        <ul class="ck-list">
+        <li class="ck-item" data-id="go1">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="go1"><span class="ck-title">Un journal des changements d&#x27;attributs est tenu, et des alertes signalent les écarts entre outils.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>Renommer un attribut se répercute dans tous les outils. Les alertes utiles : écarts ERP, PIM et Shopify, fiches incomplètes, produits sans catégorie, rejets des flux.</p></details>
+        </li>
+        <li class="ck-item" data-id="go2">
+          <label class="ck-main"><input type="checkbox" class="ck-box" value="go2"><span class="ck-title">Un audit complet est planifié deux fois par an, plus une revue à chaque version de la taxonomie Shopify.</span></label>
+          <button type="button" class="ck-na" aria-pressed="false" title="Ce point ne s'applique pas à votre marque">N/A</button>
+          <details class="ck-why"><summary>Pourquoi</summary><p>La taxonomie Shopify évolue chaque trimestre. Toute restructuration de collections est une migration d&#x27;URL : export des handles, redirections, contrôle Search Console.</p></details>
+        </li>
+        </ul>
+      </section>
+
+          <section class="leadbox panel panel-pad" id="lead" hidden aria-labelledby="lead-title">
+            <div class="lead-grid">
+              <div>
+                <p class="eyebrow">Optionnel</p>
+                <h3 id="lead-title">Un regard extérieur sur votre score</h3>
+                <p class="lead-text">Envoyez-moi votre résultat : je vous réponds avec les chantiers que j'attaquerais en premier, dans l'ordre.</p>
+                <ul class="lead-promise">
+                  <li>Les 3 chantiers prioritaires, vu vos points manquants</li>
+                  <li>Ce qui se règle dans Shopify, et ce qui demande un outil</li>
+                  <li>Réponse sous 48 h ouvrées, sans relance automatique</li>
+                </ul>
+              </div>
+              <form id="lead-form" novalidate>
+                <div class="form-row">
+                  <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" name="prenom" autocomplete="given-name" required maxlength="80"></div>
+                  <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name" required maxlength="80"></div>
+                </div>
+                <div class="field"><label for="f-email">Email professionnel</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+                <div class="form-row">
+                  <div class="field"><label for="f-entreprise">Marque</label><input id="f-entreprise" name="entreprise" autocomplete="organization" required maxlength="120"></div>
+                  <div class="field"><label for="f-site">Site <span class="opt">(facultatif)</span></label><input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="votremarque.fr"></div>
+                </div>
+                <div class="hp" aria-hidden="true"><label for="f-website">Ne pas remplir</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+                <label class="consent"><input type="checkbox" name="consent" required><span>J'accepte que Tulco Studio utilise ces informations et mon score pour m'envoyer cette analyse et me recontacter à ce sujet. Détails dans la <a href="../../confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+                <button class="btn btn-lg" type="submit">Recevoir mon analyse</button>
+                <p class="form-msg" role="alert"></p>
+              </form>
+            </div>
+          </section>
+
+          <div class="after">
+            <h2 class="after-title">Pour aller plus loin</h2>
+            <div class="next-grid">
+              <a class="res-card" href="../diagnostic-shopify-erp-pim/">
+                <div class="res-type"><span>Diagnostic</span><span>2 min · 10 questions</span></div>
+                <h3>Shopify seul, ERP, PIM ou les trois ?</h3>
+                <p>Plusieurs points dépendent de votre architecture. Situez-la en 10 questions.</p>
+                <span class="res-go">Faire le diagnostic</span>
+              </a>
+              <a class="res-card" href="../guide-catalogue-shopify/">
+                <div class="res-type"><span>Guide</span><span>12 min de lecture</span></div>
+                <h3>Structurer son catalogue Shopify : les 8 piliers</h3>
+                <p>Le raisonnement derrière chaque point de cette checklist, avec les sources.</p>
+                <span class="res-go">Lire le guide</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Trop de cases vides ? On commence par où ?</h2>
+      <p>En 30 minutes, on regarde votre catalogue ensemble et je vous dis ce que je traiterais en premier. Offert, sans engagement.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg btn-on-blue" href="../../#book">Réserver 30 minutes</a>
+        <span class="cta-sign">Antoine Luizet · ex-chef de produit retail (Volcom, Spyder)</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="../../" aria-label="Tulco Studio, accueil"><svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#FFFFFF"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#FFFFFF"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#FFFFFF">Tulco</tspan><tspan font-weight="400" fill="#FFFFFF" fill-opacity="0.6" dx="6" letter-spacing="-1">Studio</tspan></text></svg></a>
+        <p>J'outille les marques sur Shopify pour gagner du temps et grandir : produit, ventes, pilotage.</p>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <span class="col-title">Ressources</span>
+          <a href="../diagnostic-shopify-erp-pim/">Diagnostic ERP / PIM</a>
+          <a href="./">Checklist catalogue</a>
+          <a href="../guide-catalogue-shopify/">Guide des 8 piliers</a>
+        </div>
+        <div class="col">
+          <span class="col-title">Le studio</span>
+          <a href="../../">Accueil</a>
+          <a href="https://www.linkedin.com/in/antoine-luizet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="../../#book">Réserver 30 min</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tulco Studio · Biarritz</span>
+      <a href="#gestion-cookies">Gestion des cookies</a>
+      <a href="../../confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/ressources.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.Tulco;
+  var KEY = 'tulco-checklist-catalogue';
+  var items = Array.prototype.slice.call(document.querySelectorAll('.ck-item'));
+  var secs = Array.prototype.slice.call(document.querySelectorAll('.ck-sec'));
+  var LEVELS = [
+    { min: 0, name: 'À structurer', text: 'Le catalogue tient surtout par la mémoire de ceux qui le saisissent. Commencez par les identifiants et la répartition des champs : tout le reste en dépend.' },
+    { min: 40, name: 'En construction', text: 'Les bases sont là, mais les synchros et le SEO paient les trous. Attaquez les sections les plus basses, dans l’ordre de la liste.' },
+    { min: 70, name: 'Solide', text: 'Votre catalogue tient. Les gains restants sont dans la gouvernance et le SEO : c’est là que se joue la durée.' },
+    { min: 90, name: 'Exemplaire', text: 'Peu de marques en sont là. Gardez le rythme d’audit (deux fois par an) et suivez chaque nouvelle version de la taxonomie Shopify.' }
+  ];
+  var started = false, completedSent = false;
+
+  function load() {
+    try { var d = JSON.parse(window.localStorage.getItem(KEY) || 'null'); return d && d.v === 1 ? d : null; } catch (e) { return null; }
+  }
+  function save() {
+    var d = { v: 1, c: [], na: [] };
+    items.forEach(function (li) {
+      if (li.querySelector('.ck-box').checked) d.c.push(li.dataset.id);
+      if (li.classList.contains('na')) d.na.push(li.dataset.id);
+    });
+    try { window.localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* stockage indisponible */ }
+  }
+
+  function state() {
+    var s = { done: 0, total: 0, missing: [], na: 0 };
+    items.forEach(function (li) {
+      var na = li.classList.contains('na');
+      var on = li.querySelector('.ck-box').checked && !na;
+      if (na) { s.na += 1; return; }
+      s.total += 1;
+      if (on) s.done += 1; else s.missing.push(li.querySelector('.ck-title').textContent);
+    });
+    s.pct = s.total ? Math.round(s.done / s.total * 100) : 0;
+    return s;
+  }
+
+  function update() {
+    var s = state();
+    document.getElementById('sc-n').textContent = s.done;
+    document.getElementById('sc-t').textContent = s.total;
+    document.getElementById('sc-p').textContent = s.pct + ' %';
+    document.getElementById('sc-bar').style.width = s.pct + '%';
+    var lvl = document.getElementById('sc-level'), txt = document.getElementById('sc-text');
+    if (s.done === 0) { lvl.textContent = 'À vous de jouer'; txt.textContent = 'Cochez ce qui est en place chez vous. « N/A » retire du calcul un point qui ne vous concerne pas.'; }
+    else {
+      var L = LEVELS[0];
+      LEVELS.forEach(function (x) { if (s.pct >= x.min) L = x; });
+      lvl.textContent = 'Niveau : ' + L.name; txt.textContent = L.text;
+    }
+    secs.forEach(function (sec, i) {
+      var d = 0, t = 0;
+      sec.querySelectorAll('.ck-item').forEach(function (li) {
+        if (li.classList.contains('na')) return;
+        t += 1; if (li.querySelector('.ck-box').checked) d += 1;
+      });
+      sec.querySelector('.ck-sec-count').textContent = d + ' / ' + t;
+      sec.classList.toggle('full', t > 0 && d === t);
+      var bar = document.querySelector('#sec-bars li[data-sec="' + i + '"]');
+      if (bar) { bar.querySelector('b').textContent = d + '/' + t; bar.querySelector('s').style.width = (t ? Math.round(d / t * 100) : 0) + '%'; }
+    });
+    items.forEach(function (li) { li.classList.toggle('done', li.querySelector('.ck-box').checked && !li.classList.contains('na')); });
+    if (!completedSent && s.done > 0 && s.done + s.na === items.length) { completedSent = true; T.track('tulco_resource_complete', { resource: 'checklist-catalogue-shopify', score: s.pct }); }
+  }
+
+  var saved = load();
+  if (saved) {
+    items.forEach(function (li) {
+      if (saved.c.indexOf(li.dataset.id) > -1) li.querySelector('.ck-box').checked = true;
+      if (saved.na.indexOf(li.dataset.id) > -1) { li.classList.add('na'); li.querySelector('.ck-na').setAttribute('aria-pressed', 'true'); }
+    });
+  }
+
+  document.querySelector('.ck-secs').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('ck-box')) return;
+    if (!started) { started = true; T.track('tulco_resource_start', { resource: 'checklist-catalogue-shopify' }); }
+    update(); save();
+  });
+  document.querySelector('.ck-secs').addEventListener('click', function (e) {
+    var na = e.target.closest('.ck-na');
+    if (!na) return;
+    var li = na.closest('.ck-item');
+    var on = !li.classList.contains('na');
+    li.classList.toggle('na', on);
+    na.setAttribute('aria-pressed', String(on));
+    if (on) li.querySelector('.ck-box').checked = false;
+    update(); save();
+  });
+  document.getElementById('sec-bars').addEventListener('click', function (e) {
+    var li = e.target.closest('li'); if (!li) return;
+    var sec = document.querySelector('.ck-sec[data-sec="' + li.dataset.sec + '"]');
+    if (sec) sec.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  document.getElementById('ck-print').addEventListener('click', function () { window.print(); });
+  document.getElementById('ck-reset').addEventListener('click', function () {
+    if (!window.confirm('Tout décocher et repartir de zéro ?')) return;
+    items.forEach(function (li) { li.querySelector('.ck-box').checked = false; li.classList.remove('na'); li.querySelector('.ck-na').setAttribute('aria-pressed', 'false'); });
+    try { window.localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    update();
+  });
+
+  update();
+
+  T.initLeadForm({
+    section: document.getElementById('lead'),
+    form: document.getElementById('lead-form'),
+    resource: 'checklist-catalogue-shopify',
+    label: 'Checklist audit catalogue Shopify',
+    getResult: function () {
+      var s = state();
+      var lvl = LEVELS[0]; LEVELS.forEach(function (x) { if (s.pct >= x.min) lvl = x; });
+      return {
+        summary: 'Score ' + s.done + '/' + s.total + ' (' + s.pct + ' %), niveau ' + lvl.name + '. ' + s.na + ' point(s) non applicable(s).',
+        details: s.missing.map(function (t) { return 'Manquant : ' + t; })
+      };
+    }
+  });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "80d2908130124f65a2abf7e83f87853b"}'></script>
+</body>
+</html>

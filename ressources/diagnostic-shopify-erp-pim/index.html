@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Consentement cookies + Google Tag Manager (chargé seulement après accord) -->
+<script src="../../tulco-prefs.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+<title>Shopify seul, ERP, PIM ou les trois ? Diagnostic gratuit en 2 minutes · Tulco Studio</title>
+<meta name="description" content="10 questions pour savoir quelle architecture produit correspond à votre marque sur Shopify : Shopify seul, avec un ERP, avec un PIM, ou les trois. Résultat immédiat, sans inscription.">
+<link rel="canonical" href="https://www.tulcostudio.fr/ressources/diagnostic-shopify-erp-pim/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.tulcostudio.fr/ressources/diagnostic-shopify-erp-pim/">
+<meta property="og:site_name" content="Tulco Studio">
+<meta property="og:title" content="Shopify seul, ERP, PIM ou les trois ? Le diagnostic en 2 minutes">
+<meta property="og:description" content="Situez votre marque sur les deux axes (opérations, publication) et voyez quelle architecture produit lui correspond.">
+<meta property="og:image" content="https://www.tulcostudio.fr/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.tulcostudio.fr/og.png">
+<link rel="stylesheet" href="../../_ds/tulco-studio-design-system-ac57761c-6fe0-4334-b0b5-43eeedf96779/styles.css">
+<link rel="stylesheet" href="../assets/ressources.css">
+<style>
+  .quiz-section { padding-top: clamp(32px, 5vw, 56px); padding-bottom: clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--border-default); background: var(--bg-subtle); }
+  .quiz { max-width: 860px; margin: 0 auto; }
+  .axes { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border-default); border: 1px solid var(--border-default); margin: 26px 0 28px; }
+  @media (max-width: 640px) { .axes { grid-template-columns: 1fr; } }
+  .axis { background: var(--white); padding: 20px 22px; }
+  .axis .k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+  .axis h3 { margin: 8px 0 6px; font-size: 19px; font-weight: 600; letter-spacing: var(--tracking-heading); }
+  .axis p { margin: 0; font-size: var(--text-sm); line-height: 1.6; color: var(--text-secondary); }
+  .quiz h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 600; line-height: 1.2; letter-spacing: var(--tracking-heading); }
+  .quiz .intro-text { margin: 12px 0 0; color: var(--text-secondary); line-height: var(--leading-relaxed); }
+  .start-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .start-row .note { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+
+  .q-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .q-count { font-family: var(--font-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
+  .q-count b { color: var(--accent); }
+  .q-axis { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); background: var(--surface-tint); padding: 6px 10px; }
+  .q-bar { height: 3px; background: var(--border-default); margin: 16px 0 30px; }
+  .q-bar span { display: block; height: 100%; background: var(--accent); transition: width var(--duration-slow) var(--ease-out); }
+  .q-title { margin: 0; font-size: clamp(22px, 2.8vw, 30px); font-weight: 600; line-height: 1.25; letter-spacing: var(--tracking-heading); }
+  .q-hint { margin: 12px 0 0; color: var(--text-secondary); font-size: var(--text-base); line-height: 1.6; }
+  .q-options { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+  .q-opt { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 16px 18px; background: var(--white); border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-size: var(--text-md); font-weight: 500; color: var(--text-primary); cursor: pointer; transition: border-color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out); }
+  .q-opt:hover { border-color: var(--accent); }
+  .q-opt[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-tint); }
+  .q-key { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-tertiary); border: 1px solid var(--border-default); }
+  .q-opt[aria-pressed="true"] .q-key { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .q-opt small { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--text-tertiary); }
+  .q-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; min-height: 20px; }
+  .tulco-motion .q-anim { animation: q-in 260ms var(--ease-out); }
+  @keyframes q-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* Résultat */
+  .res-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (max-width: 860px) { .res-head { grid-template-columns: 1fr; } }
+  .res-id { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+  .res-letter { flex: none; width: 72px; height: 72px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; font-family: var(--font-mono); font-size: 40px; font-weight: 600; }
+  .res-id .k { font-family: var(--font-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-tertiary); }
+  .res-id h2 { margin: 4px 0 0; font-size: clamp(26px, 3.4vw, 38px); font-weight: 600; line-height: 1.1; letter-spacing: var(--tracking-heading); }
+  .res-short { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--text-primary); }
+  .res-for { margin: 10px 0 0; color: var(--text-secondary); line-height: var(--leading-relaxed); }
+  .res-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 22px; }
+
+  .matrix { display: grid; grid-template-columns: 74px 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 6px; font-size: 13px; }
+  .matrix .lab { font-family: var(--font-mono); font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-tertiary); display: flex; align-items: center; line-height: 1.3; }
+  .matrix .lab.top { justify-content: center; text-align: center; padding-bottom: 2px; }
+  .matrix .cell { position: relative; min-height: 88px; border: 1px solid var(--border-default); background: var(--white); padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .matrix .cell b { font-family: var(--font-mono); font-size: 18px; color: var(--text-tertiary); }
+  .matrix .cell span { color: var(--text-secondary); line-height: 1.3; }
+  .matrix .cell.on { background: var(--accent); border-color: var(--accent); }
+  .matrix .cell.on b, .matrix .cell.on span { color: #fff; }
+  .matrix .cell.next { border: 1.5px dashed var(--accent); }
+  .matrix .cell.next b { color: var(--accent); }
+  .matrix .cell em { font-style: normal; font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-top: auto; }
+  .matrix .cell.on em { color: rgba(255,255,255,0.8); }
+  .matrix .cell.next em { color: var(--accent); }
+
+  .scores { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .score-row .top { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-secondary); }
+  .score-row .top b { font-family: var(--font-mono); color: var(--text-primary); font-variant-numeric: tabular-nums; }
+  .score-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 6px; }
+  .score-bar i { height: 8px; background: var(--border-default); }
+  .score-bar i.y { background: var(--accent); }
+  .score-bar i.s { background: repeating-linear-gradient(45deg, var(--accent-soft), var(--accent-soft) 3px, var(--white) 3px, var(--white) 6px); outline: 1px solid var(--accent-soft); outline-offset: -1px; }
+  .score-legend { font-size: 12px; color: var(--text-tertiary); line-height: 1.5; }
+
+  .callouts { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  .callout { border: 1px solid var(--border-default); border-left: var(--rule-accent) solid var(--accent); background: var(--white); padding: 16px 18px; font-size: var(--text-sm); line-height: 1.6; color: var(--text-secondary); }
+  .callout b { color: var(--text-primary); }
+  .callout.warn { border-left-color: var(--warning); }
+  .callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+
+  .blocks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  @media (max-width: 860px) { .blocks { grid-template-columns: 1fr; } }
+  .block { background: var(--white); border: 1px solid var(--border-default); padding: clamp(20px, 2.6vw, 28px); }
+  .block.wide { grid-column: 1 / -1; }
+  .block h3 { margin: 0 0 14px; font-family: var(--font-mono); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-primary); }
+  .flow { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; counter-reset: f; }
+  .flow li { position: relative; padding: 0 0 16px 38px; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); counter-increment: f; }
+  .flow li::before { content: counter(f, decimal-leading-zero); position: absolute; left: 0; top: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--accent); }
+  .flow li::after { content: ""; position: absolute; left: 7px; top: 22px; bottom: 4px; width: 1px; background: var(--border-default); }
+  .flow li:last-child { padding-bottom: 0; }
+  .flow li:last-child::after { display: none; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }
+  .ticks li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 7px; background: var(--accent); }
+  .owner-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+  .owner-table th, .owner-table td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+  .owner-table th { font-weight: 400; color: var(--text-secondary); padding-right: 16px; }
+  .owner-table td { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--text-primary); text-align: right; white-space: nowrap; }
+  .owner-table tr:last-child th, .owner-table tr:last-child td { border-bottom: 0; }
+  .owner-risk { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-strong); display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-sm); }
+  .owner-risk b { color: var(--danger); font-family: var(--font-mono); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--border-default); border: 1px solid var(--border-default); }
+  @media (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+  .rules li { background: var(--white); padding: 16px 18px; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); display: flex; gap: 12px; }
+  .rules li b { font-family: var(--font-mono); color: var(--accent); font-size: 12px; }
+  .next-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+  @media (max-width: 760px) { .next-grid { grid-template-columns: 1fr; } }
+  .result-section-title { margin: 44px 0 0; font-size: clamp(22px, 2.6vw, 28px); font-weight: 600; letter-spacing: var(--tracking-heading); }
+  .result-section-lead { margin: 8px 0 0; color: var(--text-secondary); font-size: var(--text-base); line-height: 1.6; max-width: 640px; }
+  @media print {
+    .quiz-section { background: none; padding: 0; }
+    .res-actions, .q-nav { display: none !important; }
+    .block, .callout, .rules li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../" aria-label="Tulco Studio, accueil">
+      <svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#14171C">Tulco</tspan><tspan font-weight="400" fill="#14171C" dx="6" letter-spacing="-1">Studio</tspan></text></svg>
+    </a>
+    <nav class="site-nav" aria-label="Navigation">
+      <a class="nav-link hide-sm" href="../../">Le studio</a>
+      <a class="nav-link" href="../">Ressources</a>
+      <a class="btn btn-sm" href="../../#book">Réserver 30 min</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="20" y="22" width="60" height="14" rx="5" fill="#003EC7"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#003EC7"/></svg></div>
+    <div class="wrap hero-inner">
+      <a class="link-mono crumb" href="../">← Toutes les ressources</a>
+      <p class="eyebrow">Diagnostic gratuit · 2 minutes</p>
+      <h1>Shopify seul, ERP, PIM ou les trois ?</h1>
+      <p class="lead">PIM et ERP ne sont pas des alternatives : l'un gère la donnée de publication, l'autre la donnée opérationnelle. En 10 questions, situez votre marque et voyez quelle architecture produit lui correspond.</p>
+      <div class="hero-meta">
+        <span class="chip">10 questions</span>
+        <span class="chip">Résultat immédiat</span>
+        <span class="chip">Sans inscription</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="quiz-section" id="diagnostic" aria-live="polite">
+    <div class="wrap">
+      <div class="quiz">
+        <div class="panel panel-pad" id="quiz-panel">
+          <!-- Écran d'accueil (contenu visible sans JavaScript) -->
+          <div id="quiz-intro">
+            <h2>Deux axes indépendants, quatre architectures.</h2>
+            <p class="intro-text">Vendre un PIM à une marque qui a un problème de stock, ou un ERP à une marque qui a un problème de contenu multicanal : c'est l'erreur la plus courante. Le diagnostic mesure les deux axes séparément.</p>
+            <div class="axes">
+              <div class="axis">
+                <div class="k">Axe 1 · ERP</div>
+                <h3>La complexité opérationnelle</h3>
+                <p>Achats fournisseurs, lieux de stock, B2B, coûts de revient, fabrication. Ce qui se passe avant et après la vente.</p>
+              </div>
+              <div class="axis">
+                <div class="k">Axe 2 · PIM</div>
+                <h3>Le nombre de points de publication</h3>
+                <p>Canaux, langues, fiches fournisseurs, contributeurs, validation. Ce qui se passe entre le produit et ceux qui le voient.</p>
+              </div>
+            </div>
+            <div class="start-row">
+              <button class="btn btn-lg" type="button" id="quiz-start">Commencer le diagnostic</button>
+              <span class="note">Une question par écran · Oui, non ou bientôt</span>
+            </div>
+            <noscript><p class="intro-text">Le diagnostic a besoin de JavaScript pour fonctionner. Le <a href="../guide-catalogue-shopify/">guide des 8 piliers</a> est lisible sans.</p></noscript>
+          </div>
+          <div id="quiz-step" hidden></div>
+        </div>
+
+        <div id="result" hidden></div>
+
+        <section class="leadbox panel panel-pad" id="lead" hidden aria-labelledby="lead-title" style="margin-top:16px">
+          <div class="lead-grid">
+            <div>
+              <p class="eyebrow">Optionnel</p>
+              <h3 id="lead-title">Recevoir mon analyse commentée</h3>
+              <p class="lead-text">Je relis vos réponses et je vous écris personnellement avec ce que je regarderais en premier chez vous.</p>
+              <ul class="lead-promise">
+                <li>Les 3 points à traiter en priorité pour votre architecture</li>
+                <li>Les pièges à éviter si vous choisissez un connecteur ou un outil</li>
+                <li>Réponse sous 48 h ouvrées, sans relance automatique</li>
+              </ul>
+            </div>
+            <form id="lead-form" novalidate>
+              <div class="form-row">
+                <div class="field"><label for="f-prenom">Prénom</label><input id="f-prenom" name="prenom" autocomplete="given-name" required maxlength="80"></div>
+                <div class="field"><label for="f-nom">Nom</label><input id="f-nom" name="nom" autocomplete="family-name" required maxlength="80"></div>
+              </div>
+              <div class="field"><label for="f-email">Email professionnel</label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+              <div class="form-row">
+                <div class="field"><label for="f-entreprise">Marque</label><input id="f-entreprise" name="entreprise" autocomplete="organization" required maxlength="120"></div>
+                <div class="field"><label for="f-site">Site <span class="opt">(facultatif)</span></label><input id="f-site" name="site" type="text" inputmode="url" autocomplete="url" maxlength="200" placeholder="votremarque.fr"></div>
+              </div>
+              <div class="hp" aria-hidden="true"><label for="f-website">Ne pas remplir</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+              <label class="consent"><input type="checkbox" name="consent" required><span>J'accepte que Tulco Studio utilise ces informations et mes réponses pour m'envoyer cette analyse et me recontacter à ce sujet. Détails dans la <a href="../../confidentialite.html" target="_blank" rel="noopener">politique de confidentialité</a>.</span></label>
+              <button class="btn btn-lg" type="submit">Recevoir mon analyse</button>
+              <p class="form-msg" role="alert"></p>
+            </form>
+          </div>
+        </section>
+
+        <div id="after" hidden>
+          <h2 class="result-section-title">Pour aller plus loin</h2>
+          <div class="next-grid">
+            <a class="res-card" href="../checklist-catalogue-shopify/">
+              <div class="res-type"><span>Checklist</span><span>15 min · 29 points</span></div>
+              <h3>L'audit de votre catalogue Shopify</h3>
+              <p>Quelle que soit votre architecture, le catalogue doit tenir. Vérifiez-le point par point.</p>
+              <span class="res-go">Ouvrir la checklist</span>
+            </a>
+            <a class="res-card" href="../guide-catalogue-shopify/">
+              <div class="res-type"><span>Guide</span><span>12 min de lecture</span></div>
+              <h3>Structurer son catalogue Shopify : les 8 piliers</h3>
+              <p>Le cadre complet derrière ce diagnostic, avec les limites Shopify et les sources.</p>
+              <span class="res-go">Lire le guide</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Vous voulez un deuxième avis avant de choisir un outil ?</h2>
+      <p>En 30 minutes, on regarde votre stack, vos flux et ce que je ferais en premier. Offert, sans engagement.</p>
+      <div class="cta-row">
+        <a class="btn btn-lg btn-on-blue" href="../../#book">Réserver 30 minutes</a>
+        <span class="cta-sign">Antoine Luizet · ex-chef de produit retail (Volcom, Spyder)</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="logo" href="../../" aria-label="Tulco Studio, accueil"><svg viewBox="0 0 480 110" role="img" aria-label="Tulco Studio"><g transform="translate(4,11) scale(0.88)"><rect x="20" y="22" width="60" height="14" rx="5" fill="#FFFFFF"/><path d="M28 80 L44 80 L66 38 L50 38 Z" fill="#FFFFFF"/></g><text x="98" y="80" font-family="Switzer, sans-serif" font-size="70" letter-spacing="-2.5"><tspan font-weight="600" fill="#FFFFFF">Tulco</tspan><tspan font-weight="400" fill="#FFFFFF" fill-opacity="0.6" dx="6" letter-spacing="-1">Studio</tspan></text></svg></a>
+        <p>J'outille les marques sur Shopify pour gagner du temps et grandir : produit, ventes, pilotage.</p>
+      </div>
+      <div class="cols">
+        <div class="col">
+          <span class="col-title">Ressources</span>
+          <a href="./">Diagnostic ERP / PIM</a>
+          <a href="../checklist-catalogue-shopify/">Checklist catalogue</a>
+          <a href="../guide-catalogue-shopify/">Guide des 8 piliers</a>
+        </div>
+        <div class="col">
+          <span class="col-title">Le studio</span>
+          <a href="../../">Accueil</a>
+          <a href="https://www.linkedin.com/in/antoine-luizet/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="../../#book">Réserver 30 min</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© 2026 Tulco Studio · Biarritz</span>
+      <a href="#gestion-cookies">Gestion des cookies</a>
+      <a href="../../confidentialite.html">Confidentialité</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/ressources.js"></script>
+<script>
+(function () {
+  'use strict';
+  var T = window.Tulco;
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('tulco-motion');
+
+  /* ---------- Données (référentiel Tulco Studio, novembre 2026) ---------- */
+  var QUESTIONS = [
+    { axis: 'ops', q: 'Achetez-vous auprès de fournisseurs, avec des bons de commande et un réassort planifié ?', hint: 'Commandes fournisseurs, délais, quantités minimales : c’est le cœur d’un ERP.' },
+    { axis: 'ops', q: 'Avez-vous plus d’un lieu de stock (entrepôt, boutiques, logisticien) ?', hint: 'Chaque lieu de plus multiplie les transferts, les comptages et les écarts.' },
+    { axis: 'ops', q: 'Vendez-vous en B2B, avec des prix ou des conditions propres à certains clients ?', hint: 'Revendeurs, grossistes, concept stores : listes de prix, remises, conditions de paiement.' },
+    { axis: 'ops', q: 'Avez-vous besoin d’une valorisation du stock ou d’une marge par produit fiable pour la comptabilité ?', hint: 'Le coût de revient exact, pas une estimation dans un tableur.' },
+    { axis: 'ops', q: 'Gérez-vous des kits, de l’assemblage ou de la fabrication ?', hint: 'Coffrets composés, nomenclatures, matières premières transformées.' },
+    { axis: 'pub', q: 'Vos fiches produit sont-elles publiées sur plus d’un canal (marketplace, wholesale, catalogue revendeurs) ?', hint: 'Chaque canal a ses exigences de titres, d’attributs et d’images.' },
+    { axis: 'pub', q: 'Vendez-vous dans plus d’une langue ou sur plus d’un marché, avec des contenus différents ?', hint: 'Traductions, unités, mentions légales, assortiments par pays.' },
+    { axis: 'pub', q: 'Des fournisseurs vous envoient-ils des fiches produit à intégrer ?', hint: 'Fichiers Excel, PDF, portails : la donnée arrive dans tous les formats.' },
+    { axis: 'pub', q: 'Plus de deux personnes créent-elles ou modifient-elles des fiches produit ?', hint: 'Au-delà de deux, les conventions de saisie divergent vite.' },
+    { axis: 'pub', q: 'Avez-vous besoin d’un circuit de validation avant publication ?', hint: 'Relecture marketing, conformité réglementaire (cosmétiques, alimentaire), validation juridique.' }
+  ];
+  var OPTIONS = [
+    { v: 'o', label: 'Oui' },
+    { v: 'n', label: 'Non' },
+    { v: 'b', label: 'Bientôt', note: 'd’ici 12 mois' }
+  ];
+
+  var ARCH = {
+    A: {
+      name: 'Shopify seul', short: 'Shopify joue le rôle de PIM léger.',
+      forWho: 'Boutique unique, un canal principal, des opérations simples. C’est la bonne architecture tant qu’elle tient : ajouter un ERP ou un PIM trop tôt, c’est payer une complexité dont vous n’avez pas encore besoin.',
+      flow: ['Saisie et enrichissement dans Shopify', 'Publication sur la boutique', 'Diffusion vers les canaux : Google, Meta, Shopify Catalog'],
+      settings: [
+        'Créez les définitions de metafields (votre dictionnaire d’attributs) avant toute saisie.',
+        'Renseignez la catégorie standard Shopify sur 100 % des produits ; utilisez des metaobjects pour les valeurs riches (couleur avec pastille, note olfactive).',
+        'Le tableur sert à l’import et à l’export ponctuels, jamais de deuxième source de vérité.',
+        'Mettez en place des contrôles de complétude réguliers (Shopify Flow planifié ou n8n).',
+        'Soignez les handles dès la création : ce sont vos URL.'
+      ],
+      trap: 'Aucun circuit de validation : tout le monde modifie tout, et les tags dérivent.',
+      exit: 'Un deuxième canal ou une deuxième langue vous mène vers C. Des achats structurés ou plusieurs lieux de stock vous mènent vers B.',
+      risk: 'Dérive de la donnée'
+    },
+    B: {
+      name: 'Shopify + ERP', short: 'L’ERP gère l’opérationnel, Shopify gère le contenu.',
+      forWho: 'Retail avec boutique physique, achats fournisseurs, B2B ou comptabilité exigeante, mais un seul canal de publication.',
+      flow: ['ERP vers Shopify : création du produit en brouillon (SKU, code-barres, poids, prix), puis mises à jour du stock et du prix', 'Dans Shopify : enrichissement (titre, description, médias, attributs, catégorie, handle), puis publication', 'Shopify vers ERP : commandes, clients, retours'],
+      settings: [
+        'Le connecteur crée les produits en statut brouillon.',
+        'Après la création, il n’écrit que les champs de l’ERP : stock, prix, poids, code-barres. Le titre et la description, à la création seulement, ou jamais.',
+        'Rapprochement par SKU, sans jamais supprimer puis recréer un produit.',
+        'Les définitions de metafields existent dans Shopify avant la première synchronisation.',
+        'Corrigez le handle avant la première publication : la page n’a jamais été indexée, aucune redirection n’est nécessaire.',
+        'Le modèle d’article de l’ERP doit tenir dans 3 options de variante au maximum.'
+      ],
+      trap: 'Un connecteur qui réécrit le titre à chaque synchronisation : la désignation ERP en majuscules finit en titre, puis en URL.',
+      exit: 'Si les canaux ou les langues se multiplient, l’étape suivante est D.',
+      risk: 'L’ERP écrase le contenu'
+    },
+    C: {
+      name: 'Shopify + PIM', short: 'Le PIM gère le produit, Shopify vend et gère le stock.',
+      forWho: 'Marque DTC multicanal ou multilingue, avec une logistique simple ou externalisée.',
+      flow: ['PIM vers Shopify : création et enrichissement (contenus, attributs, médias, taxonomie, handles, meta)', 'PIM vers les autres canaux : marketplaces, catalogues revendeurs', 'Shopify ou logisticien : stock et commandes'],
+      settings: [
+        'Le PIM est le seul créateur de produits.',
+        'Les catégories du PIM arrivent dans Shopify en metafields, pas en tags, et les collections automatisées se construisent dessus.',
+        'Handles et meta sont gérés dans le PIM.',
+        'Les droits d’édition des fiches dans Shopify sont restreints.',
+        'Le stock ne passe jamais par le PIM ; le coût unitaire reste dans Shopify ou chez le logisticien.'
+      ],
+      trap: 'La double saisie : une correction faite dans Shopify est écrasée à la synchronisation suivante.',
+      exit: 'Achats structurés, plusieurs entrepôts ou B2B : l’étape suivante est D.',
+      risk: 'Double saisie'
+    },
+    D: {
+      name: 'ERP + PIM + Shopify', short: 'Une chaîne à sens unique.',
+      forWho: 'Une marque qui cumule complexité opérationnelle et publication multiple. Rare à taille PME : vérifiez que les deux axes sont vraiment actifs avant de vous équiper.',
+      flow: ['ERP vers PIM : fiche squelette (SKU, code-barres, données logistiques)', 'PIM vers Shopify : enrichissement et création du produit', 'ERP vers Shopify, en direct : stock et prix', 'Shopify vers ERP : commandes'],
+      settings: [
+        'Le connecteur ERP-Shopify ne fait que des mises à jour sur des SKU existants : il ne crée jamais de produit.',
+        'Le PIM ne touche ni au stock ni au prix.',
+        'Chaque champ Shopify a un seul système qui l’écrit, et c’est documenté.',
+        'Ordre de démarrage d’un nouveau produit : création dans l’ERP, enrichissement dans le PIM, publication dans Shopify.'
+      ],
+      trap: 'Deux systèmes qui créent des produits (doublons), ou deux connecteurs qui écrivent sur le même champ.',
+      exit: 'C’est l’architecture la plus complète : l’enjeu n’est plus d’ajouter un outil mais de tenir la discipline des flux.',
+      risk: 'Doublons'
+    }
+  };
+
+  var OWNERS = [
+    ['Création du produit dans Shopify', { A: 'Shopify', B: 'ERP (brouillon)', C: 'PIM', D: 'PIM' }],
+    ['SKU, code-barres', { A: 'Shopify', B: 'ERP', C: 'PIM', D: 'ERP' }],
+    ['Coût unitaire', { A: 'Shopify', B: 'ERP', C: 'Shopify / logisticien', D: 'ERP' }],
+    ['Stock', { A: 'Shopify', B: 'ERP → Shopify', C: 'Shopify / logisticien', D: 'ERP → Shopify' }],
+    ['Prix', { A: 'Shopify', B: 'ERP ou Shopify', C: 'Shopify ou PIM', D: 'ERP' }],
+    ['Titre, description, médias', { A: 'Shopify', B: 'Shopify', C: 'PIM', D: 'PIM' }],
+    ['Attributs (metafields)', { A: 'Shopify', B: 'Shopify', C: 'PIM', D: 'PIM' }],
+    ['Handle, meta title, meta description', { A: 'Shopify', B: 'Shopify', C: 'PIM', D: 'PIM' }],
+    ['Collections, menus, filtres', { A: 'Shopify', B: 'Shopify', C: 'Shopify', D: 'Shopify' }],
+    ['Tags', { A: 'Générés', B: 'Générés', C: 'Générés', D: 'Générés' }]
+  ];
+
+  var MIGRATIONS = {
+    AB: 'Inventaire et dédoublonnage des SKU dans Shopify, import dans l’ERP en conservant les SKU, rapprochement des produits existants par SKU. L’ERP ne crée ensuite que les nouveaux produits.',
+    AC: 'Import de Shopify vers le PIM (attributs, médias), nettoyage et structuration dans le PIM, puis inversion du sens (PIM vers Shopify) en mise à jour par SKU. Les droits d’édition dans Shopify sont restreints.',
+    BD: 'Le PIM s’insère entre l’ERP et Shopify. Le connecteur ERP-Shopify passe en mise à jour seule (stock, prix) et le PIM reprend la création dans Shopify.',
+    CD: 'L’ERP devient créateur des SKU en amont du PIM, le PIM importe depuis l’ERP, et le stock passe en ERP vers Shopify.',
+    AD: 'Deux chantiers d’un coup, c’est le scénario le plus risqué. Faites-les l’un après l’autre : d’abord l’axe le plus douloureux aujourd’hui (B ou C), puis D.'
+  };
+
+  var RULES = [
+    'Le SKU est l’identifiant pivot ; un identifiant parent alimente item_group_id (Google, Meta) et productGroupID (données structurées).',
+    'Un seul système a le droit de créer des produits dans Shopify.',
+    'Les collections sont calculées dans Shopify, sur des champs typés.',
+    'Les définitions de metafields sont créées dans Shopify avant toute synchronisation entrante.',
+    'Les tags sont générés automatiquement, jamais saisis à la main.',
+    'Aucun outil ne supprime puis recrée un produit : on préserve l’ID, le handle, les avis et l’historique SEO.'
+  ];
+
+  /* ---------- État ---------- */
+  var answers = new Array(QUESTIONS.length);
+  var index = 0;
+  var started = false;
+  var esc = T.escapeHtml;
+
+  var panel = document.getElementById('quiz-panel');
+  var intro = document.getElementById('quiz-intro');
+  var step = document.getElementById('quiz-step');
+  var result = document.getElementById('result');
+  var lead = document.getElementById('lead');
+  var after = document.getElementById('after');
+
+  function compute(ans) {
+    var s = { ops: 0, pub: 0, opsSoon: 0, pubSoon: 0 };
+    ans.forEach(function (a, i) {
+      var ax = QUESTIONS[i].axis;
+      if (a === 'o') s[ax] += 1;
+      if (a === 'b') s[ax + 'Soon'] += 1;
+    });
+    var opsOn = s.ops >= 2, pubOn = s.pub >= 2;
+    var opsNext = (s.ops + s.opsSoon) >= 2, pubNext = (s.pub + s.pubSoon) >= 2;
+    s.arch = opsOn ? (pubOn ? 'D' : 'B') : (pubOn ? 'C' : 'A');
+    s.next = opsNext ? (pubNext ? 'D' : 'B') : (pubNext ? 'C' : 'A');
+    s.opsOn = opsOn; s.pubOn = pubOn;
+    s.opsSoonOn = !opsOn && opsNext; s.pubSoonOn = !pubOn && pubNext;
+    return s;
+  }
+
+  function scrollToPanel() {
+    var top = panel.getBoundingClientRect().top;
+    if (top < 60 || top > window.innerHeight * 0.5) {
+      window.scrollTo({ top: window.scrollY + top - 84, behavior: document.documentElement.classList.contains('tulco-motion') ? 'smooth' : 'auto' });
+    }
+  }
+
+  function renderStep() {
+    var q = QUESTIONS[index];
+    var axisLabel = q.axis === 'ops' ? 'Axe 1 · Opérations' : 'Axe 2 · Publication';
+    var html = '<div class="q-anim">' +
+      '<div class="q-top"><span class="q-count"><b>' + String(index + 1).padStart(2, '0') + '</b> / ' + QUESTIONS.length + '</span><span class="q-axis">' + axisLabel + '</span></div>' +
+      '<div class="q-bar" aria-hidden="true"><span style="width:' + Math.round(index / QUESTIONS.length * 100) + '%"></span></div>' +
+      '<h2 class="q-title" id="q-title" tabindex="-1">' + esc(q.q) + '</h2>' +
+      '<p class="q-hint">' + esc(q.hint) + '</p>' +
+      '<div class="q-options" role="group" aria-labelledby="q-title">';
+    OPTIONS.forEach(function (o, k) {
+      html += '<button type="button" class="q-opt" data-v="' + o.v + '" aria-pressed="' + (answers[index] === o.v) + '">' +
+        '<span class="q-key" aria-hidden="true">' + (k + 1) + '</span>' + o.label + (o.note ? '<small>' + o.note + '</small>' : '') + '</button>';
+    });
+    html += '</div><div class="q-nav">' +
+      (index > 0 ? '<button type="button" class="link-mono" data-back>← Question précédente</button>' : '<span></span>') +
+      (answers[index] ? '<button type="button" class="link-mono" data-skip>Question suivante →</button>' : '') +
+      '</div></div>';
+    step.innerHTML = html;
+    var title = document.getElementById('q-title');
+    if (started && title) title.focus({ preventScroll: true });
+  }
+
+  function choose(v) {
+    answers[index] = v;
+    if (index < QUESTIONS.length - 1) { index += 1; renderStep(); scrollToPanel(); }
+    else finish(true);
+  }
+
+  function start(fromIndex) {
+    started = true;
+    index = fromIndex || 0;
+    intro.hidden = true;
+    step.hidden = false;
+    panel.hidden = false;
+    result.hidden = true; after.hidden = true; lead.hidden = true;
+    renderStep();
+    scrollToPanel();
+  }
+
+  step.addEventListener('click', function (e) {
+    var opt = e.target.closest('.q-opt');
+    if (opt) { choose(opt.getAttribute('data-v')); return; }
+    if (e.target.closest('[data-back]')) { index = Math.max(0, index - 1); renderStep(); return; }
+    if (e.target.closest('[data-skip]')) { if (index < QUESTIONS.length - 1) { index += 1; renderStep(); } else finish(true); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (step.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    var k = parseInt(e.key, 10);
+    if (k >= 1 && k <= OPTIONS.length) { e.preventDefault(); choose(OPTIONS[k - 1].v); }
+  });
+  document.getElementById('quiz-start').addEventListener('click', function () {
+    T.track('tulco_resource_start', { resource: 'diagnostic-shopify-erp-pim' });
+    start(0);
+  });
+
+  function bar(yes, soon) {
+    var out = '';
+    for (var i = 0; i < 5; i++) out += '<i class="' + (i < yes ? 'y' : (i < yes + soon ? 's' : '')) + '"></i>';
+    return out;
+  }
+
+  function cell(letter, s) {
+    var a = ARCH[letter];
+    var cls = 'cell' + (s.arch === letter ? ' on' : '') + (s.next === letter && s.next !== s.arch ? ' next' : '');
+    var tag = s.arch === letter ? '<em>Vous êtes ici</em>' : (s.next === letter && s.next !== s.arch ? '<em>Dans 12 mois ?</em>' : '');
+    return '<div class="' + cls + '"><b>' + letter + '</b><span>' + esc(a.name) + '</span>' + tag + '</div>';
+  }
+
+  function finish(fresh) {
+    var s = compute(answers);
+    var a = ARCH[s.arch];
+    var code = answers.join('');
+    try { history.replaceState(null, '', '#r=' + code); } catch (e) { /* ignore */ }
+    if (fresh) T.track('tulco_resource_complete', { resource: 'diagnostic-shopify-erp-pim', architecture: s.arch, ops: s.ops, pub: s.pub });
+
+    var notes = '';
+    if (s.next !== s.arch) {
+      notes += '<div class="callout warn"><b>Trajectoire probable : ' + s.arch + ' vers ' + s.next + ' (' + esc(ARCH[s.next].name) + ').</b> Vos réponses « bientôt » activent ' +
+        (s.opsSoonOn && s.pubSoonOn ? 'les deux axes' : (s.opsSoonOn ? 'l’axe opérations' : 'l’axe publication')) +
+        ' dans les 12 mois. Préparez la bascule maintenant, c’est moins cher qu’en urgence.</div>';
+    }
+    if (!s.opsOn && s.ops === 1 && s.next === s.arch) notes += '<div class="callout">Un seul « oui » sur l’axe opérations : pas de quoi justifier un ERP aujourd’hui, mais surveillez-le.</div>';
+    if (!s.pubOn && s.pub === 1 && s.next === s.arch) notes += '<div class="callout">Un seul « oui » sur l’axe publication : pas de quoi justifier un PIM aujourd’hui, mais surveillez-le.</div>';
+
+    var owners = '';
+    OWNERS.forEach(function (r) { owners += '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1][s.arch]) + '</td></tr>'; });
+
+    var migration = '';
+    if (s.next !== s.arch) {
+      var key = s.arch + s.next;
+      migration = '<div class="block wide"><h3>Préparer le passage de ' + s.arch + ' à ' + s.next + '</h3>' +
+        '<p style="margin:0 0 12px;color:var(--text-secondary);font-size:var(--text-sm);line-height:1.6">' + esc(MIGRATIONS[key] || '') + '</p>' +
+        '<p style="margin:0;color:var(--text-tertiary);font-size:13px;line-height:1.6">Chaque passage est une migration, pas un simple branchement : export complet avant bascule, gel des modifications pendant la bascule, rapprochement par SKU, test sur un échantillon, contrôle Search Console et Merchant Center après.</p></div>';
+    }
+
+    var rules = '';
+    RULES.forEach(function (r, i) { rules += '<li><b>' + String(i + 1).padStart(2, '0') + '</b><span>' + esc(r) + '</span></li>'; });
+
+    result.innerHTML =
+      '<div class="panel panel-pad">' +
+        '<div class="res-head">' +
+          '<div>' +
+            '<p class="eyebrow">Votre résultat</p>' +
+            '<div class="res-id"><span class="res-letter">' + s.arch + '</span><div><div class="k">Architecture ' + s.arch + '</div><h2 id="res-title" tabindex="-1">' + esc(a.name) + '</h2></div></div>' +
+            '<p class="res-short">' + esc(a.short) + '</p>' +
+            '<p class="res-for">' + esc(a.forWho) + '</p>' +
+            '<div class="res-actions no-print">' +
+              '<button type="button" class="link-mono" data-edit>Modifier mes réponses</button>' +
+              '<button type="button" class="link-mono" data-restart>Refaire le diagnostic</button>' +
+              '<button type="button" class="link-mono" data-copy>Copier le lien du résultat</button>' +
+              '<button type="button" class="link-mono" data-print>Imprimer / PDF</button>' +
+            '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="matrix" role="img" aria-label="Matrice des architectures, vous êtes en ' + s.arch + '">' +
+              '<span></span><span class="lab top">1 point de publication</span><span class="lab top">Plusieurs points</span>' +
+              '<span class="lab">Ops simples</span>' + cell('A', s) + cell('C', s) +
+              '<span class="lab">Ops complexes</span>' + cell('B', s) + cell('D', s) +
+            '</div>' +
+            '<div class="scores">' +
+              '<div class="score-row"><div class="top"><span>Axe 1 · Opérations</span><b>' + s.ops + ' / 5' + (s.opsOn ? ' · actif' : '') + '</b></div><div class="score-bar">' + bar(s.ops, s.opsSoon) + '</div></div>' +
+              '<div class="score-row"><div class="top"><span>Axe 2 · Publication</span><b>' + s.pub + ' / 5' + (s.pubOn ? ' · actif' : '') + '</b></div><div class="score-bar">' + bar(s.pub, s.pubSoon) + '</div></div>' +
+              '<div class="score-legend">Un axe devient actif à partir de deux « oui ». Seuil indicatif, à confronter à votre réalité. Hachuré : vos réponses « bientôt ».</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      (notes ? '<div class="callouts">' + notes + '</div>' : '') +
+      '<div class="blocks">' +
+        '<div class="block"><h3>Comment la donnée circule</h3><ol class="flow">' + a.flow.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="block"><h3>Qui est maître de quoi chez vous</h3><table class="owner-table"><tbody>' + owners + '</tbody></table>' +
+          '<div class="owner-risk"><span>Risque n°1</span><b>' + esc(a.risk) + '</b></div></div>' +
+        '<div class="block"><h3>Les réglages qui comptent</h3><ul class="ticks">' + a.settings.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>' +
+        '<div class="block"><h3>Le piège principal</h3><div class="callout danger" style="margin:0 0 16px">' + esc(a.trap) + '</div>' +
+          '<h3>La suite</h3><p style="margin:0;color:var(--text-secondary);font-size:var(--text-sm);line-height:1.6">' + esc(a.exit) + '</p></div>' +
+        migration +
+      '</div>' +
+      '<h2 class="result-section-title">Ce qui ne change dans aucune architecture</h2>' +
+      '<p class="result-section-lead">Six règles qui tiennent que vous soyez en A ou en D. La plupart des catalogues qui dérivent en enfreignent au moins une.</p>' +
+      '<ol class="rules" style="margin-top:16px">' + rules + '</ol>';
+
+    intro.hidden = true; step.hidden = true; panel.hidden = true;
+    result.hidden = false; after.hidden = false;
+    T.initLeadOnce();
+    var t = document.getElementById('res-title');
+    window.scrollTo({ top: window.scrollY + result.getBoundingClientRect().top - 84, behavior: 'auto' });
+    if (t && fresh) t.focus({ preventScroll: true });
+  }
+
+  result.addEventListener('click', function (e) {
+    if (e.target.closest('[data-edit]')) { start(0); return; }
+    if (e.target.closest('[data-restart]')) {
+      answers = new Array(QUESTIONS.length);
+      try { history.replaceState(null, '', window.location.pathname); } catch (err) { /* ignore */ }
+      start(0); return;
+    }
+    if (e.target.closest('[data-print]')) { window.print(); return; }
+    var copy = e.target.closest('[data-copy]');
+    if (copy) {
+      var url = window.location.href;
+      var okMsg = function () { copy.textContent = 'Lien copié'; setTimeout(function () { copy.textContent = 'Copier le lien du résultat'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(okMsg, function () { window.prompt('Copiez ce lien :', url); });
+      else window.prompt('Copiez ce lien :', url);
+    }
+  });
+
+  /* ---------- Formulaire optionnel ---------- */
+  var leadReady = false;
+  T.initLeadOnce = function () {
+    if (leadReady) { lead.hidden = !lead.dataset.enabled; return; }
+    leadReady = true;
+    T.initLeadForm({
+      section: lead,
+      form: document.getElementById('lead-form'),
+      resource: 'diagnostic-shopify-erp-pim',
+      label: 'Diagnostic Shopify / ERP / PIM',
+      getResult: function () {
+        var s = compute(answers);
+        var lab = { o: 'Oui', n: 'Non', b: 'Bientôt (12 mois)' };
+        return {
+          summary: 'Architecture ' + s.arch + ' (' + ARCH[s.arch].name + '). Opérations ' + s.ops + '/5 (+' + s.opsSoon + ' bientôt), publication ' + s.pub + '/5 (+' + s.pubSoon + ' bientôt).' + (s.next !== s.arch ? ' Trajectoire probable : ' + s.next + '.' : ''),
+          details: QUESTIONS.map(function (q, i) { return q.q + ' : ' + (lab[answers[i]] || 'sans réponse'); })
+        };
+      }
+    });
+    if (!lead.hidden) lead.dataset.enabled = '1';
+  };
+
+  /* ---------- Lien partagé (#r=...) ---------- */
+  var m = /^#r=([onb]{10})$/.exec(window.location.hash);
+  if (m) {
+    answers = m[1].split('');
+    T.track('tulco_resource_open_result', { resource: 'diagnostic-shopify-erp-pim' });
+    finish(false);
+  }
+})();
+</script>
+
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "80d2908130124f65a2abf7e83f87853b"}'></script>
+</body>
+</html>
